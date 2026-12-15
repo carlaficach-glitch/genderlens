@@ -2,7 +2,7 @@
 window.GL_CONFIG = {
   // 1) URL de tu Apps Script (termina en /exec). Si la dejas vacía,
   //    la app funciona igual pero no envía métricas, encuestas ni sugerencias.
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbze86FM1FvcCsCsC7KKD6sY8L8D4EEwiGhZTbbpUdssMtAcZi3HPlcTk5FObjAK8mHiQQ/exec',
 
   // 2) Dirección pública de la app, para el código QR (por ejemplo 'https://genderlens.netlify.app').
   //    Si la dejas vacía, el QR usa la dirección desde la que se abre la app.
