@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenderLens</title>
+<meta name="claude:search" content="GenderLens es una app para estudiantes universitarios que detecta sesgos de género en TFG, ensayos, emails, CV y ofertas de prácticas y ayuda a reescribirlos con lenguaje inclusivo. Tiene estética de apuntes subrayados con rotulador fosforito sobre papel cuadriculado, un modo lupa para descubrir los sesgos, un comparador antes y después, tarjetas didácticas y retos. Se conecta con cualquier IA (ChatGPT, Gemini, Claude, Mistral, modelos locales) o funciona copiando y pegando en cualquier chat.">
+<meta name="description" content="Detecta y corrige sesgos de género en tus trabajos, emails y CV. Aprende con tarjetas y retos. Funciona con cualquier IA.">
+<meta name="theme-color" content="#ffe94d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GenderLens">
+<script type="application/json" id="claude-artifacts-manifest">{"desktop":{"uses":[]}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#ffffff,#17181d);--bg:light-dark(#fbfbf8,#0f1014);--grid:light-dark(#e4ebf5,#1e2129);
+  --ink:light-dark(#121212,#f2f1ec);--muted:light-dark(#585d68,#a6aab4);--line:light-dark(#d7dbe2,#33363f);
+  --y:#ffe94d;--p:#ff7ab6;--g:#6ff0a0;--b:#7dd3ff;--ink0:#121212;
+  --m3:light-dark(rgba(255,122,182,.6),rgba(255,122,182,.42));--m2:light-dark(rgba(255,233,77,.85),rgba(255,233,77,.4));--m1:light-dark(rgba(125,211,255,.6),rgba(125,211,255,.38));
+  --t3:light-dark(#ffe3ef,#3a1a2a);--t2:light-dark(#fff8c9,#35321a);--t1:light-dark(#e2f5ff,#14303f);
+  --hand:"Caveat",cursive;--head:"Archivo",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+.hand{font-family:var(--hand);font-size:24px;line-height:1.1;font-weight:700}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+/* botones neo-brutalistas */
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--y);color:var(--ink0);font-family:var(--head);font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.lite,.btn.alt{background:var(--paper);color:var(--ink)}
+.btn.pink{background:var(--p)}
+.btn.green{background:var(--g)}
+.btn.sky{background:var(--b)}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:3px 3px 0 var(--ink)}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:20px}
+.card h2{font-size:24px;font-weight:900}
+select,.inp{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0 10px;font-size:16px}
+textarea.inp{padding:10px;min-height:110px;width:100%;resize:vertical;line-height:1.5}
+label.f2{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:700}
+/* cabecera */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand span{font-family:var(--head);font-weight:900;font-size:26px;letter-spacing:-.02em}
+.brand b{background:var(--y);color:var(--ink0);padding:0 6px;border-radius:4px;margin-left:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid transparent;text-decoration:none;font-family:var(--head);font-weight:800}
+nav a:hover{border-color:var(--ink)}
+nav a[aria-current=page]{background:var(--ink);color:var(--paper)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding:30px 0 8px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:900;letter-spacing:-.025em}
+.hero .lead{max-width:60ch;margin:12px 0 0;font-size:18px}
+.hlt{background:linear-gradient(100deg,transparent 1%,var(--y) 2.5%,var(--y) 97%,transparent 99%) no-repeat 0 88%/0% 72%;border-radius:4px;animation:sweep .9s .25s forwards}
+.hlt.p{background-image:linear-gradient(100deg,transparent 1%,var(--p) 2.5%,var(--p) 97%,transparent 99%)}
+@keyframes sweep{to{background-size:100% 72%;color:var(--ink0)}}
+.note{position:relative;transform:rotate(3deg);background:var(--y);color:var(--ink0);border:2px solid var(--ink);padding:12px 16px;border-radius:4px;box-shadow:4px 4px 0 var(--ink);max-width:250px}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.15)}
+.note.pink{background:var(--p);transform:rotate(-2deg)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .note{justify-self:start}}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0 0}
+.ctl label{display:grid;gap:4px;font-size:14px;font-weight:700}
+/* editor */
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.edhd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.seg button{min-height:42px;padding:0 14px;border:0;background:var(--paper);font-family:var(--head);font-weight:800;font-size:15px}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.edwrap{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:8px}
+.ed{position:relative;border:2px solid var(--ink);border-radius:12px;background:var(--paper);overflow:hidden}
+.ed .hl,.ed textarea{font:18px/1.75 var(--body);padding:18px;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:0;tab-size:4;scrollbar-gutter:stable}
+.ed .hl{position:absolute;inset:0;overflow:hidden;color:transparent;pointer-events:none}
+.ed textarea{position:relative;display:block;width:100%;height:460px;min-height:240px;resize:vertical;background:transparent;color:var(--ink);overflow:auto;outline:none}
+.ed:focus-within{box-shadow:0 0 0 3px var(--b)}
+mark{color:transparent;border-radius:3px 8px 4px 9px;transition:background-color .25s}
+mark.s3{background:var(--m3)}mark.s2{background:var(--m2)}mark.s1{background:var(--m1)}
+mark.on{box-shadow:0 0 0 2px var(--ink)}
+.ed.lens mark{background:transparent}
+.ed.lens mark.found{animation:reveal .5s}
+.ed.lens mark.found.s3{background:var(--m3)}.ed.lens mark.found.s2{background:var(--m2)}.ed.lens mark.found.s1{background:var(--m1)}
+@keyframes reveal{from{box-shadow:0 0 0 6px var(--p)}to{box-shadow:0 0 0 0 transparent}}
+.lensring{position:absolute;width:150px;height:150px;border-radius:50%;border:4px solid var(--ink);pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,233,77,.10) 0 60%,rgba(255,233,77,.28) 100%);z-index:3}
+.lensring::after{content:"";position:absolute;width:14px;height:58px;background:var(--ink);border-radius:7px;left:118px;top:112px;transform:rotate(-45deg)}
+.mini{position:relative;border:2px solid var(--ink);border-radius:9px;background:var(--paper)}
+.mini button{position:absolute;left:1px;right:1px;height:8px;border:0;border-radius:3px;padding:0;min-height:0}
+.mini .s3{background:var(--p)}.mini .s2{background:#e7cf13}.mini .s1{background:#3aa7e8}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:14px}
+.meta{font-size:14px;color:var(--muted);margin:10px 0 0}
+.pop{position:absolute;z-index:6;width:min(340px,calc(100% - 16px));background:var(--paper);border:2px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);padding:12px}
+.pop p{margin:6px 0 10px;font-size:15px}
+/* radiografía */
+.big{display:flex;align-items:baseline;gap:6px;font-family:var(--head);font-weight:900}
+.big span{font-size:84px;line-height:.9;letter-spacing:-.04em}
+.big small{font-size:22px;color:var(--muted)}
+.meter{height:16px;border:2px solid var(--ink);border-radius:9px;overflow:hidden;margin:12px 0 8px;background:var(--paper)}
+.meter i{display:block;height:100%;transition:width .6s}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{font-size:13px;border-radius:999px;padding:3px 10px;font-weight:700;border:2px solid var(--ink);white-space:nowrap;color:var(--ink0)}
+.p3{background:var(--p)}.p2{background:var(--y)}.p1{background:var(--b)}
+.cats{margin:14px 0 0;display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:3px 8px;font-size:14px;font-weight:700}
+.cat .tr{height:10px;border-radius:5px;border:1.5px solid var(--ink);grid-column:1/-1;overflow:hidden}
+.cat .tr i{display:block;height:100%;background:var(--p)}
+.cat b{text-align:end}
+.list{display:grid;gap:14px;margin-top:16px;max-height:820px;overflow:auto;padding:4px 8px 8px 2px}
+.f{position:relative;border:2px solid var(--ink);border-radius:6px;padding:14px 12px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transform:rotate(var(--r,0deg));transition:transform .15s}
+.f:hover,.f.on{transform:rotate(0) translate(-1px,-1px)}
+.f.on{box-shadow:5px 5px 0 var(--p)}
+.f.k3{background:var(--t3)}.f.k2{background:var(--t2)}.f.k1{background:var(--t1)}
+.f.hidden{background:repeating-linear-gradient(135deg,var(--paper) 0 10px,var(--grid) 10px 20px);cursor:default}
+.f .hd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.f q{display:block;font-family:var(--head);font-weight:900;font-size:19px;margin:8px 0 2px;quotes:"«" "»"}
+.f p{margin:4px 0 10px;font-size:15px}
+.sugs{display:flex;flex-wrap:wrap;gap:6px}
+.sug{min-height:38px;border-radius:8px;border:2px solid var(--ink);background:var(--paper);padding:4px 10px;font-size:15px;text-align:start;font-weight:700}
+.sug:hover{background:var(--g);color:var(--ink0)}
+.sug::before{content:"→ ";color:var(--p);font-weight:900}
+.sug.ai{background:var(--ink);color:var(--paper)}
+.sug.ai::before{content:"✦ ";color:var(--y)}
+.lnk{background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline;min-height:32px;padding:0 4px}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted)}
+/* comparador */
+.cmp{margin-top:28px}
+.cmpbody{margin-top:14px;border:2px solid var(--ink);border-radius:12px;padding:18px;font-size:18px;line-height:1.8;white-space:pre-wrap;background:var(--paper);max-height:520px;overflow:auto}
+.cmpbody del{background:var(--m3);text-decoration:line-through 2px;text-decoration-color:#c0135c;border-radius:3px;padding:0 2px}
+.cmpbody ins{text-decoration:none;background:rgba(111,240,160,.7);color:var(--ink0);border-radius:3px;padding:0 3px;font-weight:700}
+.cmpbody mark{color:inherit;background:var(--m2)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:8px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:22px;height:12px;border-radius:3px;display:inline-block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+@media(max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
+.out{width:100%;min-height:240px;border:2px solid var(--ink);border-radius:12px;padding:14px;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);resize:vertical}
+.chg{font-size:15px;border-bottom:1.5px dashed var(--line);padding:8px 0}
+.chg del{background:var(--m3)}.chg ins{text-decoration:none;background:rgba(111,240,160,.7);color:var(--ink0);font-weight:700}
+.chg small{display:block;color:var(--muted)}
+.status{font-size:15px;color:var(--muted);min-height:1.5em;margin:8px 0 0}
+.provchip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;border:2px solid var(--ink);background:var(--b);color:var(--ink0)}
+.view{padding:0 0 48px}
+/* aprende */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px;margin-top:22px}
+.flip{perspective:1200px;min-height:390px}
+.flip .in{position:relative;height:100%;min-height:390px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb2{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:18px;display:flex;flex-direction:column;gap:10px}
+.flip .fb2{transform:rotateY(180deg);background:var(--paper);overflow:auto}
+.flip .fa h3{font-size:22px;font-weight:900}
+.flip .fa .ex{font-family:var(--head);font-weight:800;font-size:24px;line-height:1.15;margin:auto 0;color:var(--ink0)}
+.flip .fa .ex s{text-decoration:line-through 3px}
+.flip .tag{align-self:flex-start;font-size:13px;font-weight:800;border:2px solid var(--ink0);border-radius:999px;padding:2px 10px;color:var(--ink0);background:rgba(255,255,255,.6)}
+.flip .fa{color:var(--ink0)}
+.flip p{margin:0;font-size:15.5px}
+.flip .good{font-weight:700;background:rgba(111,240,160,.55);color:var(--ink0);border-radius:6px;padding:4px 8px}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none}.flip.on .fa{visibility:hidden}.flip:not(.on) .fb2{visibility:hidden}.flip .fb2{transform:none}.flip.on .in{transform:none}}
+.ask{margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:40px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:4px 14px;font-weight:700;font-size:15px}
+.chip:hover{background:var(--y);color:var(--ink0)}
+.answer{white-space:pre-wrap;border-left:6px solid var(--y);padding:6px 0 6px 14px;margin-top:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.rule{border:2px solid var(--ink);border-radius:12px;padding:14px;background:var(--paper)}
+.rule b{font-family:var(--head);font-weight:900;font-size:18px;display:block;margin-bottom:4px}
+/* retos */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:22px}
+.game{display:grid;gap:10px;align-content:start}
+.game .ico{font-family:var(--head);font-weight:900;font-size:40px;width:76px;height:76px;border:2px solid var(--ink);border-radius:16px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);color:var(--ink0)}
+.best{font-family:var(--hand);font-size:22px;font-weight:700}
+.arena{margin-top:22px}
+.ghead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.verdict{font-family:var(--head);font-weight:900;font-size:22px;margin:0;line-height:1.2}
+.timer{height:12px;border-radius:6px;border:2px solid var(--ink);overflow:hidden;margin:14px 0}
+.timer i{display:block;height:100%;background:var(--p);transition:width 1s linear}
+.sent{font-size:clamp(20px,3vw,28px);line-height:1.6;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px 6px}
+.tok{border:2px solid var(--ink);background:var(--paper);border-radius:8px;padding:0 10px;min-height:46px;font-size:inherit;font-weight:700;box-shadow:2px 2px 0 var(--ink)}
+.tok:hover{background:var(--grid)}
+.tok.sel{background:var(--y);color:var(--ink0)}
+.tok.hit{background:var(--g);color:var(--ink0)}
+.tok.miss{background:var(--p);color:var(--ink0)}
+.tok.fp{text-decoration:line-through;opacity:.55}
+.tok:disabled{cursor:default}
+.punct{align-self:center;margin-left:-6px}
+.fb{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--paper);margin-top:12px}
+.fb.good{background:var(--t1)}
+.fb.bad{background:var(--t3)}
+.fb b{display:block}
+.opts{display:grid;gap:12px;margin:16px 0}
+.opt{min-height:56px;text-align:start;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);font-size:18px;box-shadow:3px 3px 0 var(--ink)}
+.opt:hover:not(:disabled){background:var(--y);color:var(--ink0)}
+.opt.right{background:var(--g);color:var(--ink0)}
+.opt.wrong{background:var(--p);color:var(--ink0)}
+.combo{font-family:var(--hand);font-size:26px;color:#d6246e;font-weight:700}
+.end{text-align:center;display:grid;gap:10px;justify-items:center;padding:10px 0}
+.end .bigs{font-family:var(--head);font-size:84px;font-weight:900;line-height:1}
+/* ia */
+.provs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px}
+.prov{min-height:60px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);font-family:var(--head);font-weight:800;text-align:start;padding:8px 12px;display:grid;line-height:1.25;box-shadow:3px 3px 0 var(--ink)}
+.prov small{font-family:var(--body);font-weight:400;color:var(--muted);font-size:13px}
+.prov[aria-pressed=true]{background:var(--y);color:var(--ink0)}
+.prov[aria-pressed=true] small{color:#3d3d3d}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.notebox{font-size:15px;border:2px dashed var(--ink);border-radius:12px;padding:10px 12px;margin-top:14px}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;margin:12px 0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:start}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--y);color:var(--ink0);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:14px}
+.chats{display:flex;flex-wrap:wrap;gap:6px}
+.chats a{font-size:14px;padding:6px 10px;border-radius:8px;border:2px solid var(--ink);text-decoration:none;font-weight:700}
+.chats a:hover{background:var(--y);color:var(--ink0)}
+dialog{border:2px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--ink);padding:20px;max-width:640px;width:calc(100% - 24px);background:var(--paper);color:var(--ink);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(18,18,18,.55)}
+dialog h2{font-size:24px;font-weight:900;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:70;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
+footer{font-size:14px;color:var(--muted);padding:10px 0 34px}
+/* permiso y avisos */
+.consent{position:fixed;left:16px;bottom:16px;z-index:60;width:min(440px,calc(100% - 32px));background:var(--y);color:var(--ink0);border:2px solid var(--ink0);border-radius:6px;box-shadow:6px 6px 0 var(--ink);padding:16px 18px;transform:rotate(-1deg)}
+.consent.nudge{left:auto;right:16px;background:var(--p);transform:rotate(1deg)}
+.consent p{margin:6px 0 12px;font-size:15px}
+.consent .btn.alt{background:#fff;color:var(--ink0)}
+/* encuesta */
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale button{min-height:62px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font-family:var(--head);font-weight:900;font-size:24px;box-shadow:3px 3px 0 var(--ink);padding:0}
+.scale.faces button{font-size:32px}
+.scale.nps{grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.scale.nps button{min-height:50px;font-size:18px}
+.scale button:hover,.scale button.on{background:var(--y);color:var(--ink0)}
+.scl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.svnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.flyaway{animation:fly .8s forwards}
+@keyframes fly{to{transform:translate(60px,-140px) rotate(14deg) scale(.3);opacity:0}}
+.und{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1.5px dashed var(--line);padding-top:8px}
+.und .chip{min-height:36px;padding:2px 10px;font-size:14px}
+/* panel */
+:root{--c1:light-dark(#e8457f,#f0609c);--c2:light-dark(#2f8fd8,#3d9be0)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-top:14px}
+.tile{border:2px solid var(--ink);border-radius:12px;background:var(--paper);padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.tile span{font-size:14px;color:var(--muted);font-weight:700}
+.tile b{display:block;font-family:var(--head);font-weight:900;font-size:38px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile small{display:block;font-size:13px;color:var(--muted)}
+.pnsec{margin-top:28px}
+.pnsec h3{font-size:18px;font-weight:900;margin-top:4px}
+.hb{display:grid;gap:12px;margin-top:12px}
+.hbr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.hbr .tr{display:block;height:14px;background:var(--grid);border-radius:4px;overflow:hidden}
+.hbr .tr i{display:block;height:100%;background:var(--c1);border-radius:0 4px 4px 0}
+.hbr .tr i.c2{background:var(--c2)}
+.hbr .trs{display:grid;gap:3px}
+.hbr .trs .tr{height:11px}
+.hbr b{text-align:end;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:stretch;gap:2px;height:170px;border-bottom:1.5px solid var(--line);margin-top:14px}
+.cols .col{flex:1;display:flex;align-items:flex-end}
+.cols .col i{display:block;width:100%;background:var(--c1);border-radius:4px 4px 0 0}
+.cols .col:hover i{opacity:.7}
+.colx{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px;font-weight:700}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1.5px solid var(--line);text-align:start}
+.tbl th{font-size:13px;color:var(--muted)}
+.tbl .n{text-align:end;font-variant-numeric:tabular-nums}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:14px}
+.notes .f{cursor:default}
+#tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--paper);padding:6px 10px;border-radius:8px;font-size:13px;font-weight:700;max-width:280px}
+@media(max-width:600px){.hbr{grid-template-columns:minmax(0,1fr) 92px}.hbr .tr,.hbr .trs{grid-column:1/-1;grid-row:2}.scale.nps{grid-template-columns:repeat(6,minmax(0,1fr))}.tile b{font-size:32px}}
+/* instalar y compartir */
+.osgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:22px}
+.os{position:relative}
+.os.mine{box-shadow:6px 6px 0 var(--p)}
+.os.mine::after{content:"tu dispositivo";position:absolute;top:-16px;right:16px;background:var(--p);color:var(--ink0);border:2px solid var(--ink);border-radius:999px;padding:0 12px;font:700 20px var(--hand)}
+.osico{width:56px;height:56px;border:2px solid var(--ink);border-radius:14px;display:grid;place-items:center;font:900 26px var(--head);color:var(--ink0);box-shadow:3px 3px 0 var(--ink);margin-bottom:12px}
+.share{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:26px;margin-top:16px;align-items:start}
+@media(max-width:820px){.share{grid-template-columns:minmax(0,1fr)}}
+.poster{background:#fff;color:#121212;border:3px solid #121212;border-radius:16px;padding:22px;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.poster .hand{color:#d6246e;margin:0}
+.poster .pt{font:900 42px/1 var(--head);margin:6px 0;letter-spacing:-.02em}
+.poster .pt b{background:#ffe94d;padding:0 6px;border-radius:4px}
+.poster .ps{margin:8px 0 12px;font-size:16px}
+.poster .qr svg{width:100%;max-width:290px;height:auto;display:block;margin:0 auto}
+.poster .purl{font-weight:700;overflow-wrap:anywhere;margin:6px 0 14px;font-size:15px}
+.poster .pinst{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;text-align:start;line-height:1.35}
+.poster .pinst div{border:2px solid #121212;border-radius:10px;padding:8px 10px;background:#fff8c9}
+.poster .pinst b{display:block;font-family:var(--head);font-size:15px}
+.sharectl{display:grid;gap:14px;align-content:start}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important}
+  body>*:not(#v-instalar),#v-instalar .wrap>*:not(.shcard),.shcard>*:not(.share),.share>*:not(.poster){display:none!important}
+  .shcard{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  .share{display:block;margin:0}
+  .poster{box-shadow:none;border-width:4px;padding:12mm 10mm}
+  .poster .hand{font-size:34px}.poster .pt{font-size:68px}.poster .ps{font-size:22px}
+  .poster .qr svg{max-width:115mm}.poster .purl{font-size:20px}.poster .pinst{font-size:17px}.poster .pinst b{font-size:20px}
+}
+@media(max-width:600px){.top{position:static}html{scroll-padding-top:0}.brand span{font-size:22px}nav a{padding:0 10px}.big span{font-size:64px}.ed textarea{height:380px}.edwrap{grid-template-columns:minmax(0,1fr) 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hlt{background-size:100% 72%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#revisar" aria-label="GenderLens, inicio">
+      <svg width="38" height="38" viewBox="0 0 54 54" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="#ffe94d" stroke="currentColor" stroke-width="4.5"/><path d="M13 22h18" stroke="#ff7ab6" stroke-width="6" stroke-linecap="round"/><path d="M34 34l14 14" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+      <span>Gender<b>Lens</b></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#revisar" data-v="revisar">Revisar</a>
+      <a href="#aprende" data-v="aprende">Aprende</a>
+      <a href="#retos" data-v="retos">Retos</a>
+      <a href="#ia" data-v="ia">Tu IA</a>
+      <a href="#opina" data-v="opina">Opina</a>
+      <a href="#instalar" data-v="instalar">Instalar</a>
+    </nav>
+    <button class="btn hide" id="install">Instalar app</button>
+  </div>
+</header>
+
+<!-- ================= REVISAR ================= -->
+<main id="v-revisar" class="view">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="hand" style="color:#d6246e">para tu TFG, ensayos, emails, CV…</p>
+        <h1>Escribe <span class="hlt">sin sesgos</span> de género.</h1>
+        <p class="lead">GenderLens subraya los sesgos de tu texto como en unos buenos apuntes, te explica por qué lo son y te propone cómo cambiarlos. Y si quieres, lo reescribe con la IA que tú uses.</p>
+      </div>
+      <div class="note"><span class="hand">Prueba el <b>modo lupa</b>: busca tú los sesgos antes de verlos ↓</span></div>
+    </section>
+    <div class="ctl">
+      <label>Tipo de texto
+        <select id="docType">
+          <option value="trabajo">TFG, ensayo o trabajo</option>
+          <option value="email">Email (profe, universidad…)</option>
+          <option value="oferta">Oferta de empleo o prácticas</option>
+          <option value="redes">Redes, póster o presentación</option>
+          <option value="otro">Otro texto</option>
+        </select>
+      </label>
+      <label>Estilo inclusivo
+        <select id="style">
+          <option value="neutro">Genéricos y colectivos</option>
+          <option value="doble">Desdoblamientos</option>
+          <option value="nb">No binario (-e)</option>
+        </select>
+      </label>
+      <div class="row">
+        <button class="btn alt" data-ex="trabajo">Ejemplo: TFG</button>
+        <button class="btn alt" data-ex="email">Ejemplo: email</button>
+        <button class="btn alt" data-ex="oferta">Ejemplo: prácticas</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="edT">
+        <div class="edhd">
+          <h2 id="edT">Tu texto</h2>
+          <div class="seg" role="group" aria-label="Cómo ver los sesgos">
+            <button id="mAll" aria-pressed="true">Ver todo</button>
+            <button id="mLens" aria-pressed="false">Modo lupa</button>
+          </div>
+        </div>
+        <p class="hand hide" id="lensMsg" style="margin:0 0 8px;color:#d6246e"></p>
+        <div class="edwrap">
+          <div class="ed" id="ed">
+            <div class="hl" id="hl" aria-hidden="true"></div>
+            <textarea id="txt" spellcheck="true" aria-label="Texto a revisar" placeholder="Pega aquí tu texto o carga un archivo…"></textarea>
+            <div class="lensring hide" id="ring" aria-hidden="true"></div>
+            <div class="pop hide" id="pop" role="dialog" aria-label="Sugerencias"></div>
+          </div>
+          <div class="mini" id="mini" aria-label="Mapa de sesgos del texto"></div>
+        </div>
+        <div class="tools">
+          <div class="row">
+            <button class="btn alt" id="prev" aria-label="Sesgo anterior">‹</button>
+            <button class="btn alt" id="next" aria-label="Sesgo siguiente">›</button>
+            <button class="btn green" id="applyAll">Aplicar todo</button>
+            <button class="btn alt" id="undo" disabled>Deshacer</button>
+          </div>
+          <div class="row">
+            <label class="btn alt">Cargar archivo<input type="file" id="file" accept=".txt,.md,.docx,.html,.htm,text/plain" class="hide"></label>
+            <button class="btn alt" id="copy">Copiar</button>
+            <button class="btn alt" id="dlTxt">.txt</button>
+            <button class="btn alt" id="dlDocx">.docx</button>
+            <button class="btn alt" id="clear">Vaciar</button>
+          </div>
+        </div>
+        <p class="meta" id="wc">0 palabras</p>
+      </section>
+
+      <aside class="card" aria-labelledby="rxT">
+        <h2 id="rxT">Radiografía</h2>
+        <div class="big" style="margin-top:10px"><span id="scoreT">—</span><small>/100 inclusión</small></div>
+        <div class="meter"><i id="meter" style="width:0"></i></div>
+        <p class="hand" id="verdict" style="margin:0">Pega un texto para empezar</p>
+        <div class="counts" id="counts"></div>
+        <div class="cats" id="cats"></div>
+        <div class="list" id="list"></div>
+      </aside>
+    </div>
+
+    <section class="card cmp" aria-labelledby="cmpT">
+      <div class="row between">
+        <div>
+          <h2 id="cmpT">Antes <span class="hlt p">y después</span></h2>
+          <p class="sub">Así quedaría tu texto aplicando la primera sugerencia de cada sesgo.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Vista">
+          <button data-c="diff" aria-pressed="true">Comparar</button>
+          <button data-c="new" aria-pressed="false">Versión limpia</button>
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:var(--m3)"></i>lo que se quita</span><span><i style="background:rgba(111,240,160,.7)"></i>lo que entra</span><span><i style="background:var(--m2)"></i>revisar a mano</span></div>
+      <div class="cmpbody" id="cmp" aria-live="polite"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn green" id="useSug">Pasar esta versión al editor</button>
+        <button class="btn alt" id="copySug">Copiar versión limpia</button>
+      </div>
+    </section>
+
+    <div class="two">
+      <section class="card" aria-labelledby="aiT">
+        <h2 id="aiT">Reescríbelo con <span class="hlt">tu IA</span></h2>
+        <p class="sub" style="margin-top:6px">Las reglas automáticas cambian palabras; una IA reescribe frases enteras con buena concordancia. Usa la que quieras.</p>
+        <p class="status">Ahora: <span class="provchip" id="provNow">—</span> <a href="#ia">cambiar</a></p>
+        <div class="row" style="margin-top:10px"><button class="btn pink" id="aiBtn">Reescribir todo el texto</button></div>
+        <p class="status" id="aiStatus"></p>
+      </section>
+      <section class="card hide" id="aiOut" aria-label="Propuesta de la IA">
+        <h2>Propuesta de la IA</h2>
+        <textarea class="out" id="aiText" aria-label="Texto reescrito" style="margin-top:10px"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn green" id="aiUse">Usar esta versión</button>
+          <button class="btn alt" id="aiCopy">Copiar</button>
+          <button class="btn alt" id="aiDocx">.docx</button>
+        </div>
+        <p class="hand" style="margin:16px 0 4px">qué ha cambiado y por qué</p>
+        <p class="sub" id="aiSum"></p>
+        <div id="aiChanges"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ================= APRENDE ================= -->
+<main id="v-aprende" class="view hide">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="hand" style="color:#d6246e">8 tipos de sesgo, explicados en 30 segundos</p>
+        <h1>Aprende a <span class="hlt">verlos</span>.</h1>
+        <p class="lead">Toca cada tarjeta para darle la vuelta: verás por qué es un sesgo y cómo escribirlo mejor. Luego pruébalo en tu propio texto.</p>
+      </div>
+      <div class="note pink"><span class="hand">Truco: si no sabes si algo es sesgo, pregúntaselo a tu IA abajo ↓</span></div>
+    </section>
+    <div class="cards" id="cards"></div>
+    <section class="card ask" aria-labelledby="askT">
+      <h2 id="askT">Pregunta a tu IA</h2>
+      <p class="sub" style="margin-top:6px">Dudas sobre lenguaje inclusivo, citas, normas de tu universidad… Responde la IA que tengas configurada (<span id="provNow2">—</span>).</p>
+      <div class="chips" id="chips"></div>
+      <textarea class="inp" id="askIn" placeholder="Escribe tu pregunta…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn pink" id="askBtn">Preguntar</button></div>
+      <div class="answer hide" id="askOut"></div>
+    </section>
+    <section class="card ask" aria-labelledby="rT">
+      <h2 id="rT">Cinco reglas para llevar en la cabeza</h2>
+      <div class="rules">
+        <div class="rule"><b>Busca el colectivo</b>el alumnado, el profesorado, la ciudadanía, el equipo.</div>
+        <div class="rule"><b>Habla de personas</b>las personas participantes, quien solicite, cada estudiante.</div>
+        <div class="rule"><b>Mismo trato</b>si dices «García», di «Pérez», no «Ana». Nada de «señorita».</div>
+        <div class="rule"><b>Cargos en femenino</b>presidenta, jueza, médica, ingeniera: están en el diccionario.</div>
+        <div class="rule"><b>Sin @ ni x</b>no se pueden leer en voz alta ni las leen los lectores de pantalla.</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= RETOS ================= -->
+<main id="v-retos" class="view hide">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="hand" style="color:#d6246e">para clase, para la biblioteca o para el metro</p>
+        <h1>Entrena <span class="hlt">el ojo</span>.</h1>
+        <p class="lead">Tres retos cortos para practicar. Ideales para dinamizar una clase: proyecta la pantalla y jugad en grupo.</p>
+      </div>
+    </section>
+    <div class="games" id="gameMenu">
+      <section class="card game">
+        <div class="ico" style="background:var(--p)">?!</div>
+        <h2>Caza el sesgo</h2>
+        <p class="sub">Toca las palabras con sesgo antes de que se acabe el tiempo. Cuidado: algunas frases están bien.</p>
+        <p class="best" id="bestHunt"></p>
+        <button class="btn pink" id="startHunt">Jugar · 6 frases</button>
+      </section>
+      <section class="card game">
+        <div class="ico" style="background:var(--y)">A/B</div>
+        <h2>¿Cuál es mejor?</h2>
+        <p class="sub">Elige la alternativa más inclusiva. Encadena aciertos para multiplicar puntos.</p>
+        <p class="best" id="bestQuiz"></p>
+        <button class="btn" id="startQuiz">Jugar · 5 preguntas</button>
+      </section>
+      <section class="card game">
+        <div class="ico" style="background:var(--g)">✎</div>
+        <h2>Reescríbelo tú</h2>
+        <p class="sub">Te damos una frase con sesgo: reescríbela y GenderLens la corrige al momento.</p>
+        <p class="best" id="bestFix"></p>
+        <button class="btn green" id="startFix">Jugar · 4 frases</button>
+      </section>
+    </div>
+    <section class="card arena hide" id="arena" aria-live="polite"></section>
+  </div>
+</main>
+
+<!-- ================= IA ================= -->
+<main id="v-ia" class="view hide">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="hand" style="color:#d6246e">ChatGPT, Gemini, Claude, Copilot, Mistral, local…</p>
+        <h1>Funciona con <span class="hlt">cualquier IA</span>.</h1>
+        <p class="lead">Elige la tuya. Sin clave también funciona: GenderLens te prepara la instrucción, la pegas en el chat que uses y traes la respuesta.</p>
+      </div>
+    </section>
+    <section class="card" style="margin-top:20px">
+      <h2>Elige proveedor</h2>
+      <p class="sub" style="margin-top:6px">La detección de sesgos no usa IA y nunca envía tu texto a ningún sitio. La IA solo se usa cuando pulsas un botón de IA.</p>
+      <div class="provs" id="provs"></div>
+      <div id="provForm"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= OPINA ================= -->
+<main id="v-opina" class="view hide">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="hand" style="color:#d6246e">tu opinión cambia la app</p>
+        <h1>Tu voz <span class="hlt">cuenta</span>.</h1>
+        <p class="lead">Responde la encuesta (2 minutos) o deja una idea en el buzón. Es anónimo: no te pedimos nombre ni correo.</p>
+      </div>
+      <div class="note"><span class="hand">Leemos todas las sugerencias. Las mejores ideas acaban en la app ✓</span></div>
+    </section>
+    <p class="notebox hide" id="noEndpoint" style="margin-top:18px">Aviso: esta copia de GenderLens aún no está conectada a una hoja de resultados. Las respuestas se guardan solo en este dispositivo.</p>
+    <div class="two" style="margin-top:20px">
+      <section class="card" aria-labelledby="svT">
+        <div class="row between"><h2 id="svT">Encuesta de satisfacción</h2><span class="pill" id="svStep" style="background:var(--y)"></span></div>
+        <div class="meter" style="height:12px"><i id="svBar" style="width:0;background:var(--p)"></i></div>
+        <div id="svBody" aria-live="polite"></div>
+      </section>
+      <section class="card" aria-labelledby="bxT">
+        <h2 id="bxT">Buzón de sugerencias</h2>
+        <p class="sub" style="margin-top:6px">Ideas, algo que falla, opiniones o contenidos que echas en falta. No escribas tu nombre ni datos personales.</p>
+        <div class="chips" id="bxTipo" role="group" aria-label="Tipo de mensaje"></div>
+        <textarea class="inp" id="bxTxt" maxlength="1500" placeholder="Escribe aquí tu mensaje…" aria-label="Tu mensaje" style="min-height:160px"></textarea>
+        <div class="row between" style="margin-top:10px"><span class="sub" id="bxCount">0/1500</span><button class="btn pink" id="bxSend">Echar al buzón</button></div>
+        <div id="bxMsg" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="card" style="margin-top:28px" aria-labelledby="ppT">
+      <h2 id="ppT">Tus datos</h2>
+      <p id="ppTxt" style="margin:8px 0"></p>
+      <ul class="sub" style="margin:8px 0 14px;padding-left:20px;display:grid;gap:4px">
+        <li><b>Se registra:</b> qué secciones usas, cuántos sesgos encuentras y corriges y de qué tipo, los resultados de los retos y si las tarjetas te quedan claras.</li>
+        <li><b>No se registra:</b> tus textos, tu nombre, tu correo ni nada que te identifique. Cada dispositivo tiene un código aleatorio.</li>
+      </ul>
+      <div class="row"><button class="btn" id="ppBtn"></button><a class="btn alt" href="privacidad.html">Política de privacidad</a></div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= INSTALAR ================= -->
+<main id="v-instalar" class="view hide">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="hand" style="color:#d6246e">gratis, sin tienda y sin registrarte</p>
+        <h1>Llévala en <span class="hlt">tu móvil</span>.</h1>
+        <p class="lead">Instala GenderLens como una app: icono en tu pantalla de inicio, a pantalla completa y funciona sin conexión.</p>
+      </div>
+      <div class="note"><span class="hand">Ocupa menos que una foto 📸</span></div>
+    </section>
+    <p class="notebox hide" id="instDone" style="margin-top:18px"><b>¡Ya la tienes instalada!</b> Estás usando GenderLens como app.</p>
+    <div class="row" style="margin-top:18px"><button class="btn pink hide" id="instNow">Instalar ahora en este dispositivo</button></div>
+    <div class="osgrid">
+      <section class="card os" data-os="android">
+        <div class="osico" style="background:var(--g)" aria-hidden="true">A</div>
+        <h2>Android</h2>
+        <ol class="steps">
+          <li><span>Abre GenderLens en <b>Chrome</b>.</span></li>
+          <li><span>Toca el menú <b>⋮</b> (arriba a la derecha).</span></li>
+          <li><span>Elige <b>«Instalar app»</b> o «Añadir a pantalla de inicio».</span></li>
+        </ol>
+      </section>
+      <section class="card os" data-os="ios">
+        <div class="osico" style="background:var(--b)" aria-hidden="true">i</div>
+        <h2>iPhone y iPad</h2>
+        <ol class="steps">
+          <li><span>Abre GenderLens en <b>Safari</b>.</span></li>
+          <li><span>Toca <b>Compartir</b> (el cuadrado con la flecha ↑).</span></li>
+          <li><span>Elige <b>«Añadir a pantalla de inicio»</b> y pulsa «Añadir».</span></li>
+        </ol>
+      </section>
+      <section class="card os" data-os="pc">
+        <div class="osico" style="background:var(--y)" aria-hidden="true">⌘</div>
+        <h2>Ordenador</h2>
+        <ol class="steps">
+          <li><span>Ábrela en <b>Chrome</b> o <b>Edge</b>.</span></li>
+          <li><span>Pulsa el icono <b>Instalar</b> que aparece al final de la barra de direcciones.</span></li>
+          <li><span>Confirma con <b>«Instalar»</b>. En Safari para Mac: Archivo → «Añadir al Dock».</span></li>
+        </ol>
+      </section>
+    </div>
+    <section class="card shcard" style="margin-top:28px" aria-labelledby="shT">
+      <h2 id="shT">Comparte con tu clase</h2>
+      <p class="sub" style="margin-top:6px">Proyecta este código en clase o imprime el cartel: se escanea con la cámara del móvil.</p>
+      <p class="notebox hide" id="qrWarn"></p>
+      <div class="share">
+        <div class="poster" id="poster">
+          <p class="hand">escanea y empieza</p>
+          <p class="pt">Gender<b>Lens</b></p>
+          <p class="ps">Detecta y corrige sesgos de género en tus trabajos, emails y CV.</p>
+          <div class="qr" id="qr"></div>
+          <p class="purl" id="purl"></p>
+          <div class="pinst"><div><b>Android</b>Chrome → ⋮ → Instalar app</div><div><b>iPhone</b>Safari → Compartir → Añadir a pantalla de inicio</div></div>
+        </div>
+        <div class="sharectl">
+          <label class="f2">Dirección de la app<input class="inp" id="qrUrl" type="url" inputmode="url" placeholder="https://genderlens.netlify.app" spellcheck="false"></label>
+          <div class="row">
+            <button class="btn" id="qrCopy">Copiar enlace</button>
+            <button class="btn alt hide" id="qrShare">Compartir…</button>
+            <button class="btn alt" id="qrPng">Descargar QR (.png)</button>
+            <button class="btn alt" id="qrPrint">Imprimir cartel</button>
+          </div>
+          <p class="sub">Consejo: pon el QR en la primera diapositiva de tu clase o en el aula virtual, junto al enlace.</p>
+          <p class="sub"><a href="privacidad.html">Política de privacidad</a> · enlace que piden Google Play y App Store.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= PANEL ================= -->
+<main id="v-panel" class="view hide">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="hand" style="color:#d6246e">para el profesorado y el equipo de investigación</p>
+        <h1>Panel de <span class="hlt">resultados</span>.</h1>
+        <p class="lead">Cuántos estudiantes usan GenderLens, si eligen corregir los sesgos, si los entienden, y qué dicen en la encuesta y el buzón.</p>
+      </div>
+    </section>
+    <section class="card" id="pnLogin" style="margin-top:20px;max-width:600px">
+      <h2>Entrar</h2>
+      <p class="sub" id="pnInfo" style="margin-top:6px">Escribe la clave que pusiste en el Apps Script.</p>
+      <form id="pnForm" class="row" style="margin-top:12px">
+        <input class="inp" type="password" id="pnKey" autocomplete="current-password" placeholder="Clave" aria-label="Clave" style="flex:1;min-width:180px">
+        <button class="btn">Ver resultados</button>
+      </form>
+      <p class="status" id="pnStatus" aria-live="polite"></p>
+    </section>
+    <div id="pnOut"></div>
+  </div>
+</main>
+
+<footer class="wrap">GenderLens · Las sugerencias son orientativas: revisa siempre el contexto. Tu texto y tus claves se quedan en este dispositivo. · <a href="#instalar">Instalar en el móvil</a> · <a href="#opina">Encuesta y buzón</a> · <a href="privacidad.html">Privacidad</a> · <a href="#panel">Panel de resultados</a></footer>
+
+<dialog id="aiDlg" aria-labelledby="aiDlgT">
+  <h2 id="aiDlgT">Usa tu chat de IA</h2>
+  <ol class="steps">
+    <li><span>Copia la instrucción (ya lleva tu texto dentro).<br><button class="btn sky" id="cpPrompt" style="margin-top:8px">Copiar instrucción</button></span></li>
+    <li><span>Pégala en tu chat de IA:<div class="chats" style="margin-top:8px">
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a><a href="https://chat.mistral.ai/" target="_blank" rel="noopener">Le Chat</a><a href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a></div></span></li>
+    <li><span>Copia la respuesta completa y pégala aquí:</span></li>
+  </ol>
+  <details><summary class="sub">Ver la instrucción</summary><textarea class="inp" id="dlgPrompt" readonly style="min-height:140px;margin-top:6px"></textarea></details>
+  <textarea class="inp" id="dlgAns" placeholder="Pega aquí la respuesta de la IA…" style="margin-top:10px;min-height:150px"></textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:14px">
+    <button class="btn alt" id="dlgCancel">Cancelar</button>
+    <button class="btn green" id="dlgOk">Usar respuesta</button>
+  </div>
+</dialog>
+<aside class="consent hide" id="consent" role="dialog" aria-labelledby="csT">
+  <b id="csT" class="hand" style="font-size:28px">¿Nos ayudas a mejorar?</b>
+  <p id="csTxt"></p>
+  <p style="margin:-6px 0 12px;font-size:14px"><a href="privacidad.html" target="_blank" rel="noopener">Leer la política de privacidad</a></p>
+  <div class="row"><button class="btn pink" id="csYes">Sí, participo</button><button class="btn alt" id="csNo">No, gracias</button></div>
+</aside>
+<aside class="consent nudge hide" id="nudge" aria-labelledby="nuT">
+  <b id="nuT" class="hand" style="font-size:28px">¿2 minutos para opinar?</b>
+  <p>Tu opinión nos ayuda a mejorar GenderLens. Es anónima.</p>
+  <div class="row"><a class="btn" href="#opina" id="nuGo">Responder la encuesta</a><button class="btn alt" id="nuNo">Ahora no</button></div>
+</aside>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+{
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B1 = '(?<![\\p{L}\\p{N}@])', B2 = '(?![\\p{L}\\p{N}@])';
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const toast = m => {const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const shuffle = a => {a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function matchCase(src, rep){
+  if(!rep) return rep;
+  if(src.length>2 && src===src.toUpperCase() && /\p{L}/u.test(src)) return rep.toUpperCase();
+  if(/^\p{Lu}/u.test(src)) return cap(rep);
+  return rep;
+}
+const state = {text:'',findings:[],ignored:new Set(),style:'neutro',doc:'trabajo',active:-1,undo:[],lang:'es',score:0,words:0,lens:false,found:new Set(),allFound:'',cmp:'diff'};
+function confetti(){
+  if(reduced) return;
+  const c=$('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#ffe94d','#ff7ab6','#6ff0a0','#7dd3ff','#121212'];
+  const ps=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight/2.3,vx:(Math.random()-.5)*17,vy:Math.random()*-15-4,s:Math.random()*9+5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0]}));
+  let f=0;cancelAnimationFrame(confetti.raf);
+  const step=()=>{x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<110)confetti.raf=requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};
+  step();
+}
+
+const CATS = {
+  generico:'Masculino genérico', andro:'Androcentrismo', estereo:'Estereotipos y sexismo',
+  asim:'Trato asimétrico', prof:'Profesiones y cargos', empleo:'Ofertas de empleo',
+  saludo:'Saludos y fórmulas', acc:'Accesibilidad'
+};
+const SEV = {3:'Alta',2:'Media',1:'Baja'};
+
+/* ---------- datos: masculino genérico plural ---------- */
+const PL = [
+ ['alumnos','alumnas',['el alumnado','el estudiantado']],
+ ['estudiantes',null,['el estudiantado','el alumnado']],
+ ['profesores','profesoras',['el profesorado','el personal docente']],
+ ['maestros','maestras',['el profesorado','el cuerpo docente']],
+ ['docentes',null,['el profesorado','el personal docente']],
+ ['trabajadores','trabajadoras',['la plantilla','el personal','las personas trabajadoras']],
+ ['empleados','empleadas',['el personal','la plantilla']],
+ ['ciudadanos','ciudadanas',['la ciudadanía']],
+ ['usuarios','usuarias',['las personas usuarias']],
+ ['niños','niñas',['la infancia','la población infantil']],
+ ['padres','madres',['las familias']],
+ ['hijos','hijas',['la descendencia']],
+ ['directores','directoras',['la dirección','el equipo directivo']],
+ ['jefes','jefas',['la jefatura','las personas responsables']],
+ ['médicos','médicas',['el personal médico','el equipo médico']],
+ ['investigadores','investigadoras',['el equipo investigador','el personal investigador']],
+ ['participantes',null,['las personas participantes']],
+ ['candidatos','candidatas',['las candidaturas','las personas candidatas']],
+ ['clientes',null,['la clientela']],
+ ['socios','socias',['las personas socias','la base social']],
+ ['compañeros','compañeras',['el equipo']],
+ ['vecinos','vecinas',['el vecindario']],
+ ['autores','autoras',['la autoría','las personas autoras']],
+ ['ingenieros','ingenieras',['el equipo de ingeniería']],
+ ['programadores','programadoras',['el equipo de desarrollo']],
+ ['jóvenes',null,['la juventud','la gente joven']],
+ ['ancianos','ancianas',['las personas mayores']],
+ ['interesados','interesadas',['las personas interesadas']],
+ ['asistentes',null,['el público asistente','las personas asistentes']],
+ ['expertos','expertas',['las personas expertas','el equipo de especialistas']],
+ ['funcionarios','funcionarias',['el funcionariado']],
+ ['políticos','políticas',['la clase política']],
+ ['lectores','lectoras',['el público lector']],
+ ['espectadores','espectadoras',['el público']],
+ ['votantes',null,['el electorado']],
+ ['electores','electoras',['el electorado']],
+ ['abogados','abogadas',['la abogacía']],
+ ['científicos','científicas',['la comunidad científica']],
+ ['españoles','españolas',['la población española']],
+ ['becarios','becarias',['las personas becarias']],
+ ['ponentes',null,['las personas ponentes']],
+ ['representantes',null,['la representación']],
+ ['delegados','delegadas',['la delegación']],
+ ['afectados','afectadas',['las personas afectadas']],
+ ['inscritos','inscritas',['las personas inscritas']],
+ ['beneficiarios','beneficiarias',['las personas beneficiarias']],
+ ['solicitantes',null,['las personas solicitantes']],
+ ['encuestados','encuestadas',['las personas encuestadas']],
+ ['entrevistados','entrevistadas',['las personas entrevistadas']],
+ ['doctorandos','doctorandas',['el alumnado de doctorado']],
+ ['tutores','tutoras',['el equipo de tutoría','las personas tutoras']],
+ ['coordinadores','coordinadoras',['la coordinación']],
+ ['miembros',null,['las personas integrantes']],
+ ['amigos','amigas',['las amistades']],
+ ['habitantes',null,['la población']],
+ ['consumidores','consumidoras',['las personas consumidoras']],
+ ['emprendedores','emprendedoras',['las personas emprendedoras']],
+ ['profesionales',null,['las personas profesionales']]
+];
+const PLMAP = Object.fromEntries(PL.map(([m,f,c])=>[m,{f,c}]));
+const DET = {los:['el','la','las','los'],estos:['este','esta','estas','estos'],esos:['ese','esa','esas','esos'],aquellos:['aquel','aquella','aquellas','aquellos'],nuestros:['nuestro','nuestra','nuestras','nuestros'],vuestros:['vuestro','vuestra','vuestras','vuestros'],sus:['su','su','sus','sus'],mis:['mi','mi','mis','mis'],tus:['tu','tu','tus','tus'],unos:['un','una','unas','unos'],algunos:[null,null,'algunas','algunos'],muchos:[null,null,'muchas','muchos'],varios:[null,null,'varias','varios'],otros:['otro','otra','otras','otros']};
+const NBDET = {los:'les',estos:'estes',esos:'eses',aquellos:'aquelles',nuestros:'nuestres',vuestros:'vuestres',unos:'unes',algunos:'algunes',muchos:'muches',varios:'varies',otros:'otres',sus:'sus',mis:'mis',tus:'tus'};
+const ARTI = {el:0,la:1,las:2,los:3};
+const conj = w => /^(h?i)(?!e|a)/i.test(w) ? 'e' : 'y';
+const nbNoun = n => n.replace(/os$/,'es');
+function contract(prep, s){
+  if(!prep) return s;
+  const p = prep.toLowerCase();
+  if(s.startsWith('el ')){ if(p==='a') return 'al '+s.slice(3); if(p==='de') return 'del '+s.slice(3); }
+  return prep+' '+s;
+}
+function orderByStyle(coll, doub, nb){
+  const st = state.style;
+  const out = st==='doble' ? [...doub,...coll] : st==='nb' ? [...nb,...coll,...doub] : [...coll,...doub];
+  return [...new Set(out.filter(Boolean))].slice(0,4);
+}
+function plSugs(m){
+  const prep=m[1], todos=m[2], det=m[3].toLowerCase(), adj=(m[4]||'').toLowerCase(), noun=m[5].toLowerCase();
+  const e = PLMAP[noun]; let d = DET[det]; if(!e||!d) return [];
+  if(todos) d = d.map((x,i)=> x ? ['todo','toda','todas','todos'][i]+' '+x : null);
+  const APO={bueno:'buen',malo:'mal',primero:'primer',tercero:'tercer',alguno:'algún',ninguno:'ningún'};
+  const A = i => adj ? [(o=>APO[o]||o)(adj.replace(/os$/,'o')),adj.replace(/os$/,'a'),adj.replace(/os$/,'as'),adj][i]+' ' : '';
+  const coll = e.c.map(c=>{const [a,...r]=c.split(' ');const i=ARTI[a],dd=d[i];return dd?contract(prep,dd+' '+A(i)+r.join(' ')):null});
+  const doub = [e.f ? contract(prep,`${d[2]} ${A(2)}${e.f} ${conj(d[3])} ${d[3]} ${A(3)}${noun}`) : contract(prep,`${d[2]} y ${d[3]} ${A(3)}${noun}`)];
+  const nb = [contract(prep,(todos?'todes ':'')+(NBDET[det]||det)+' '+(adj?adj.replace(/os$/,'es')+' ':'')+nbNoun(noun))];
+  return orderByStyle(coll,doub,nb);
+}
+function bareSugs(m){
+  const noun=m[1].toLowerCase(), e=PLMAP[noun]; if(!e) return [];
+  return orderByStyle(e.c.slice(0,2), [`${e.f} ${conj(noun)} ${noun}`], [nbNoun(noun)]);
+}
+
+/* ---------- reglas fijas (español) ---------- */
+const R = []; // {id,p,cat,sev,why,sug,lang,ctx}
+const add = (id,p,cat,sev,why,sug,ctx) => R.push({id,p,cat,sev,why,sug,lang:'es',ctx});
+const nouns = PL.map(x=>x[0]).join('|');
+const gendered = PL.filter(x=>x[1]).map(x=>x[0]).join('|');
+R.push({id:'pl',lang:'es',cat:'generico',sev:2,
+  p:`(?:(a|de)\\s+)?(?:(todos)\\s+)?(los|unos|estos|esos|aquellos|nuestros|vuestros|sus|mis|tus|muchos|varios|algunos|otros)\\s+(?:(\\p{L}+os)\\s+)?(${nouns})`,
+  why:'Masculino genérico: usar el masculino para referirse a un grupo mixto invisibiliza a las mujeres y a otras identidades. Usa un colectivo, un genérico real o un desdoblamiento.',
+  sug:plSugs, sevFn:m=>PLMAP[m[5].toLowerCase()]?.f?2:1});
+R.push({id:'plb',lang:'es',cat:'generico',sev:1,p:`(${gendered})`,
+  why:'Posible masculino genérico. Si el grupo incluye mujeres, considera un término colectivo o inclusivo.',sug:bareSugs});
+add('todos',`(a|para|con|de|entre)\\s+todos(?!\\s+(?:los|sus|mis|tus|nuestros|vuestros|estos|esos|aquellos|ellos|vosotros|nosotros|ustedes|y\\s+todas))`,'generico',2,
+  '«Todos» como genérico deja fuera a las mujeres del grupo.',['$1 todo el mundo','$1 todas y todos','$1 todas las personas']);
+add('todosv','todos\\s+(?=(?:vosotros|nosotros)\\b)','generico',1,'«Todos vosotros/nosotros» es masculino genérico.',['todo el equipo ','todas y todos ']);
+add('bienv','bienvenidos','generico',2,'Bienvenida en masculino genérico.',['os damos la bienvenida','bienvenida a todo el equipo','bienvenidas y bienvenidos']);
+add('salud','(estimados|queridos|apreciados)(?:\\s+(?:compañeros|colegas|amigos|todos|clientes|socios|alumnos|miembros|señores|profesores|participantes|usuarios|vecinos))?','saludo',2,
+  'Saludo en masculino genérico. Un saludo neutro incluye a todas las personas destinatarias.',['estimado equipo','hola a todo el equipo','saludos cordiales']);
+add('msm','muy\\s+señores\\s+(?:míos|nuestros)','saludo',2,'Fórmula que da por hecho que quien lee es un hombre.',['estimado equipo','a quien corresponda']);
+add('esr','estimado\\s+señor(?!\\s+\\p{Lu})','saludo',1,'Si no sabes quién leerá el mensaje, no supongas que es un hombre.',['a quien corresponda','buenos días']);
+// singular genérico
+[['usuario','la persona usuaria','quien use'],['candidato','la persona candidata','quien resulte seleccionado/a'],['solicitante','la persona solicitante','quien solicite'],['interesado','la persona interesada','quien esté interesado/a'],['trabajador','la persona trabajadora','el personal'],['alumno','el alumnado','cada estudiante'],['ciudadano','la ciudadanía','cada persona'],['lector','quien lea','el público lector'],['empleado','la persona empleada','el personal'],['beneficiario','la persona beneficiaria','quien reciba la ayuda'],['titular','la persona titular',null],['firmante','la persona firmante','quien firma'],['destinatario','la persona destinataria','quien lo recibe'],['autor','la autoría','la persona autora'],['cliente','la clientela','cada cliente'],['investigador','el equipo investigador','la persona investigadora'],['profesor','el profesorado','el personal docente'],['contribuyente','la persona contribuyente',null]]
+ .forEach(([n,a,b])=>add('sg_'+n,`el\\s+${n}`,'generico',1,'Posible genérico en masculino singular. Si no hablas de un hombre concreto, usa una forma neutra.',[a,b].filter(Boolean)));
+// androcentrismo
+add('hist','la\\s+historia\\s+del\\s+hombre','andro',2,'«El hombre» como sinónimo de humanidad excluye a las mujeres.',['la historia de la humanidad','la historia humana']);
+add('evol','la\\s+evolución\\s+del\\s+hombre','andro',2,'«El hombre» como sinónimo de humanidad.',['la evolución humana','la evolución de la especie humana']);
+add('dchos','(?:los\\s+)?derechos\\s+del\\s+hombre','andro',2,'La forma actual e inclusiva es «derechos humanos».',['los derechos humanos']);
+add('hprim','el\\s+hombre\\s+(primitivo|prehistórico|moderno|contemporáneo|medieval)','andro',2,'«El hombre» como sinónimo de humanidad.',['el ser humano $1','las sociedades humanas']);
+add('hcalle','el\\s+hombre\\s+de\\s+(?:la\\s+)?calle','andro',2,'Expresión androcéntrica.',['la gente de a pie','la ciudadanía']);
+add('hcien','(?:los\\s+)?hombres\\s+de\\s+(ciencia|letras|negocios|estado)','andro',2,'Supone que solo los hombres hacen ciencia, letras o negocios.',['las personas de $1','la comunidad científica']);
+add('elhom','el\\s+hombre','andro',1,'Si te refieres a la humanidad en general, «el hombre» excluye a las mujeres.',['el ser humano','la humanidad','las personas']);
+add('loshom','los\\s+hombres(?=\\s+(?:y\\s+las\\s+sociedades|primitivos|de\\s+la\\s+prehistoria))','andro',1,'Si te refieres a la humanidad, usa un término inclusivo.',['los seres humanos','las personas']);
+add('pfam','(?:el\\s+)?(?:buen\\s+)?padre\\s+de\\s+familia','andro',2,'Expresión que asocia la responsabilidad familiar solo al padre.',['la persona responsable de la familia','con la diligencia debida']);
+add('cabfam','(?:el\\s+)?cabeza\\s+de\\s+familia','andro',1,'Suele presuponer un hombre al frente del hogar.',['la persona de referencia del hogar']);
+add('frat','fraternidad','andro',1,'Término de raíz masculina (frater, hermano).',['solidaridad']);
+// estereotipos
+add('sexdeb','(?:el\\s+)?(sexo\\s+débil|bello\\s+sexo)','estereo',3,'Expresión sexista que presenta a las mujeres como inferiores u ornamentales.',['las mujeres']);
+add('sexfue','(?:el\\s+)?sexo\\s+fuerte','estereo',3,'Expresión sexista basada en un estereotipo.',['los hombres']);
+add('niña','como\\s+una\\s+(niña|nena|chica)','estereo',3,'Asocia ser mujer con debilidad o torpeza.',['sin fuerza','con poca energía']);
+add('nenaza','(nenaza|mariquita|marimacho|calzonazos)s?','estereo',3,'Insulto basado en estereotipos de género. Elimínalo o reformula la frase.',[]);
+add('nollor','los\\s+hombres\\s+no\\s+lloran','estereo',3,'Estereotipo que limita la expresión emocional de los hombres.',[]);
+add('cosas','cosas\\s+de\\s+(mujeres|chicas|hombres|chicos|niñas|niños)','estereo',3,'Atribuye intereses o capacidades según el género.',['cosas de todo el mundo']);
+add('trab','trabajos?\\s+(?:de|para)\\s+(hombres|mujeres|chicos|chicas)','estereo',3,'Supone que un trabajo es propio de un género.',['trabajo']);
+add('volante','mujeres\\s+al\\s+volante','estereo',3,'Estereotipo sexista.',[]);
+add('ayuda','(ayudar|ayuda|ayudan|ayudo|ayudamos|ayudaba)\\s+en\\s+(casa|las\\s+tareas\\s+(?:domésticas|del\\s+hogar))','estereo',1,
+  '«Ayudar» en casa supone que la tarea es de otra persona (normalmente la mujer). Habla de corresponsabilidad.',
+  m=>[({ayudar:'compartir',ayuda:'comparte',ayudan:'comparten',ayudo:'comparto',ayudamos:'compartimos',ayudaba:'compartía'})[m[1].toLowerCase()]+' las tareas de casa']);
+add('histe','(histérica|histéricas)','estereo',2,'Término con carga sexista histórica para descalificar a las mujeres.',['muy alterada','enfadada','nerviosa']);
+add('mandona','(mandona|mandonas)','estereo',2,'Se usa para criticar en mujeres un liderazgo que en hombres se elogia.',['decidida','exigente','con capacidad de liderazgo']);
+add('instm','instinto\\s+maternal','estereo',1,'Presenta el cuidado como algo natural de las mujeres. Revisa si es necesario.',['capacidad de cuidado']);
+add('madtr','madres?\\s+trabajadoras?','estereo',1,'¿Dirías «padre trabajador»? Señalar la maternidad solo en mujeres es asimétrico. Valora si es relevante.',[]);
+add('chicas','(?:las\\s+)?chicas\\s+de\\s+(?:la\\s+)?(oficina|administración|recepción|limpieza|contabilidad|secretaría|marketing)','asim',2,'Llamar «chicas» a mujeres adultas en un contexto profesional las infantiliza.',['el equipo de $1','el personal de $1']);
+add('aspect','(guapa|guapas|mona|monas|atractiva|atractivas|buenorra)','asim',1,'En contextos profesionales, comentar el aspecto físico de las mujeres desvía la atención de su trabajo.',[]);
+// trato asimétrico
+add('srta','señorita','asim',2,'«Señorita» marca el estado civil de las mujeres; a los hombres no se les llama «señorito». Usa «señora» o el nombre.',['señora']);
+add('srade','(?:la\\s+)?señora\\s+de\\s+\\p{Lu}\\p{L}+','asim',2,'Nombrar a una mujer por su marido le quita identidad propia. Usa su nombre y apellido.',[]);
+add('mujerde','(?:la\\s+)?(?:mujer|esposa)\\s+de(?=\\s+\\p{Lu})','asim',1,'Si es relevante, nombra a la mujer por su propio nombre y no solo como pareja de alguien.',[]);
+// profesiones
+const PROF = {presidente:'presidenta',jefe:'jefa',médico:'médica',abogado:'abogada',ingeniero:'ingeniera',arquitecto:'arquitecta',ministro:'ministra',juez:'jueza',concejal:'concejala',catedrático:'catedrática',director:'directora',doctor:'doctora',rector:'rectora',alcalde:'alcaldesa',técnico:'técnica',químico:'química',biólogo:'bióloga',diputado:'diputada',notario:'notaria',senador:'senadora',decano:'decana',gerente:'gerenta',ingeniero:'ingeniera',informático:'informática',piloto:'pilota',bombero:'bombera',fontanero:'fontanera',carpintero:'carpintera',árbitro:'árbitra'};
+add('proff',`(la|una|esta|nuestra)\\s+(${Object.keys(PROF).join('|')})`,'prof',1,'La RAE recoge el femenino de estas profesiones y cargos. Usarlo hace visibles a las mujeres que los ocupan.',m=>[m[1]+' '+PROF[m[2].toLowerCase()]]);
+[['enfermeras','el personal de enfermería'],['secretarias','el personal de secretaría'],['limpiadoras','el personal de limpieza'],['azafatas','la tripulación de cabina'],['cuidadoras','las personas cuidadoras'],['niñeras','el personal de cuidado infantil'],['asistentas','el personal de limpieza']]
+ .forEach(([n,s])=>add('fem_'+n,`(?:las\\s+)?${n}`,'prof',1,'Usar el femenino para todo el colectivo refuerza el estereotipo de que es «trabajo de mujeres». Si el grupo es mixto, usa un genérico.',[s]));
+// empleo (contexto oferta) y requisitos discriminatorios (siempre)
+add('busca','se\\s+(?:busca|necesita|precisa)\\s+(chico|chica|hombre|mujer|varón|señora|señorita|caballero)','empleo',3,'Pedir un género en una oferta de empleo es discriminatorio (y en muchos países ilegal).',['se busca persona','se busca profesional']);
+add('prefv','(?:preferiblemente|preferentemente|imprescindible\\s+ser)\\s+(hombre|mujer|varón|chico|chica)','empleo',3,'Requisito de género discriminatorio. Elimínalo.',[]);
+add('sexreq','(?:sexo|género)\\s*:\\s*(masculino|femenino|hombre|mujer|varón)','empleo',3,'Requisito de género discriminatorio. Elimínalo.',[]);
+add('bpres','(?:con\\s+)?buena\\s+presencia','empleo',2,'«Buena presencia» es un requisito subjetivo que suele aplicarse con sesgo de género y aspecto.',['trato cordial con la clientela']);
+add('disp','disponibilidad\\s+(?:total|absoluta|plena)','empleo',1,'Puede excluir a quienes tienen cuidados a cargo (mayoritariamente mujeres). Concreta el horario real.',['disponibilidad para el horario indicado']);
+add('ninja','(ninja|rockstar|crack|tiburón|gurú)s?','empleo',1,'Términos con codificación masculina que reducen las candidaturas de mujeres.',['especialista','profesional con experiencia'],['oferta','redes']);
+add('agres','(agresivo|agresiva|agresivos|dominante|dominantes|implacable|intrépido|intrépida)','empleo',1,'Palabra con codificación masculina: los estudios muestran que desanima a muchas mujeres a presentarse.',['proactivo/a','resolutivo/a','con iniciativa'],['oferta']);
+add('compet','(competitivo|competitiva|ambicioso|ambiciosa)','empleo',1,'Palabra con codificación masculina en ofertas. Describe la tarea concreta.',['con orientación a resultados','con ganas de crecer'],['oferta']);
+add('lider','líder\\s+nato','empleo',1,'«Líder nato» presupone un hombre y un talento innato.',['con capacidad de liderazgo']);
+add('dócil','(dócil|dóciles|sumisa|sumisas|sumiso)','empleo',2,'Valora rasgos de sumisión asociados al estereotipo femenino.',['con capacidad de trabajo en equipo']);
+add('joven','(?:chico|chica)\\s+joven','empleo',2,'Requisito de género y edad.',['persona']);
+// accesibilidad
+add('arroba','([\\p{L}]+)(?:@|x(?=s))(s?)','acc',1,'La @ y la x no se pueden leer en voz alta ni las interpretan los lectores de pantalla. Usa un genérico o un desdoblamiento.',
+  m=>{const st=m[1];return [`${st}as y ${st}os`]});
+
+/* ---------- reglas inglés ---------- */
+const EN = [
+ ['chairman|chairmen','generic','chairperson|chair',2,'Gendered job title.'],
+ ['mankind','andro','humankind|humanity',2,'«Man» as a synonym for humanity excludes women.'],
+ ['manpower','andro','workforce|staff',2,'Gendered term.'],
+ ['man-made','andro','artificial|synthetic',1,'Gendered term.'],
+ ['man-hours','andro','person-hours|work hours',1,'Gendered term.'],
+ ['the common man','andro','ordinary people',2,'Gendered term.'],
+ ['businessman','prof','businessperson|business owner',2,'Gendered job title.'],
+ ['businessmen','prof','businesspeople',2,'Gendered job title.'],
+ ['salesman|salesmen','prof','salesperson|sales staff',2,'Gendered job title.'],
+ ['policeman|policemen','prof','police officer',2,'Gendered job title.'],
+ ['fireman|firemen','prof','firefighter',2,'Gendered job title.'],
+ ['mailman|postman','prof','mail carrier',2,'Gendered job title.'],
+ ['spokesman|spokesmen','prof','spokesperson',2,'Gendered job title.'],
+ ['foreman','prof','supervisor',1,'Gendered job title.'],
+ ['stewardess|stewardesses','prof','flight attendant',2,'Gendered job title.'],
+ ['freshman|freshmen','generic','first-year student',1,'Gendered term.'],
+ ['housewife','estereo','homemaker',1,'Assumes domestic work is women\'s work.'],
+ ['cleaning lady','estereo','cleaner',2,'Gendered job description.'],
+ ['female doctor|lady doctor','estereo','doctor',2,'Marking gender only for women implies the default is male.'],
+ ['male nurse','estereo','nurse',2,'Marking gender only for men implies the default is female.'],
+ ['maiden name','asim','birth name',1,'Asymmetric term.'],
+ ['dear sirs?|dear sir or madam','saludo','Dear team|Dear hiring manager|Hello',2,'Assumes the reader is a man.'],
+ ['(?:hi|hey|hello) guys','saludo','Hi everyone|Hi all|Hi team',1,'«Guys» as a generic excludes women.'],
+ ['you guys','generic','you all|everyone',1,'«Guys» as a generic excludes women.'],
+ ['the girls in the office','asim','the office team',2,'Infantilising term for adult women.'],
+ ['like a girl','estereo','weakly',3,'Associates being a girl with weakness.'],
+ ['the weaker sex|the fairer sex','estereo','women',3,'Sexist expression.'],
+ ['bossy','estereo','assertive|decisive',2,'Used to criticise leadership in women.'],
+ ['hysterical','estereo','very upset|overwhelmed',2,'Term historically used to dismiss women.'],
+ ['ninja|rockstar|guru','empleo','expert|specialist',1,'Masculine-coded words that discourage women from applying.'],
+ ['aggressive|dominant|competitive','empleo','proactive|results-driven',1,'Masculine-coded word in job ads.'],
+ ['he or she|he/she|s/he','generic','they',1,'«They» is a simpler, inclusive alternative.'],
+ ['his or her|his/her','generic','their',1,'«Their» is a simpler, inclusive alternative.']
+];
+EN.forEach(([p,cat,s,sev,why],i)=>R.push({id:'en'+i,lang:'en',p:`(?:${p})`,cat:cat==='generic'?'generico':cat,sev,why,sug:s.split('|'),ctx:cat==='empleo'&&sev===1&&/aggressive/.test(p)?['oferta']:undefined}));
+
+R.forEach(r=>{r.re=new RegExp(B1+'(?:'+r.p+')'+B2,'giu')});
+
+
+/* ---------- motor ---------- */
+function detectLang(t){
+  const w=t.toLowerCase().match(/\p{L}+/gu)||[];
+  let es=0,en=0;const ES=new Set(['el','la','los','las','de','que','y','en','un','una','para','con','por','es','del','se','su','al']),EN_=new Set(['the','and','of','to','in','is','a','for','that','with','you','on','are','this','be','we']);
+  for(const x of w){if(ES.has(x))es++;if(EN_.has(x))en++}
+  return en>es*1.2?'en':'es';
+}
+function isDoublet(f,text){
+  const stem=w=>w.toLowerCase().replace(/(as|os|es|a|o|e)$/,'');
+  const DETS=new Set(['los','unos','estos','esos','aquellos','sus','mis','tus','nuestros','vuestros','todos','a','de','muchos','varios','algunos','otros']);
+  const FDETS=new Set(['las','unas','estas','esas','aquellas','todas','nuestras','vuestras','muchas','varias','algunas','otras']);
+  const all=(f.text.match(/\p{L}+/gu)||[]), content=all.filter(w=>!DETS.has(w.toLowerCase())).map(stem);
+  const pre=text.slice(Math.max(0,f.start-60),f.start), post=text.slice(f.end,f.end+60);
+  const mp=pre.match(/(\p{L}+)\s+[ye]\s+(?:\p{L}+\s+){0,2}$/u);
+  if(mp){const fem=mp[1].toLowerCase();
+    if(/as$/.test(fem)&&content.includes(stem(fem))) return true;
+    if(FDETS.has(fem)&&all[0]&&stem(all[0])===stem(fem)) return true;}
+  const mq=post.match(/^\s+[ye]\s+((?:\p{L}+\s*){1,3})/u);
+  if(mq&&(mq[1].match(/\p{L}+/gu)||[]).some(w=>/as$/i.test(w)&&!FDETS.has(w.toLowerCase())&&content.includes(stem(w)))) return true;
+  return false;
+}
+function analyze(text, doc=state.doc, ignored=state.ignored){
+  const lang = detectLang(text);
+  const raw=[];
+  for(const r of R){
+    if(r.lang!==lang) continue;
+    if(r.ctx && !r.ctx.includes(doc)) continue;
+    r.re.lastIndex=0; let m;
+    while((m=r.re.exec(text))){
+      if(m[0].length===0){r.re.lastIndex++;continue}
+      const txt=m[0], key=r.id+'|'+txt.toLowerCase();
+      if(ignored && ignored.has(key)) continue;
+      let sugs = typeof r.sug==='function' ? r.sug(m) : r.sug.map(s=>s.replace(/\$(\d)/g,(_,i)=>(m[i]||'').toLowerCase()));
+      sugs = [...new Set(sugs.filter(Boolean).map(s=>matchCase(txt,s.replace(/\s+/g,' ').trim())))].filter(s=>s.toLowerCase()!==txt.toLowerCase());
+      raw.push({start:m.index,end:m.index+txt.length,text:txt,id:r.id,key,cat:r.cat,sev:r.sevFn?r.sevFn(m):r.sev,why:r.why,sugs});
+    }
+  }
+  // un desdoblamiento ya hecho («las alumnas y los alumnos», «todas y todos») no es masculino genérico
+  for(let k=raw.length-1;k>=0;k--){const f=raw[k];if((f.cat==='generico'||f.cat==='saludo')&&isDoublet(f,text))raw.splice(k,1)}
+  raw.sort((a,b)=>b.sev-a.sev||(b.end-b.start)-(a.end-a.start));
+  const kept=[];
+  for(const f of raw){ if(!kept.some(k=>f.start<k.end&&k.start<f.end)) kept.push(f); }
+  return {lang, findings:kept.sort((a,b)=>a.start-b.start)};
+}
+function scoreOf(f,words){
+  const w={3:6,2:3,1:1};const sum=f.reduce((s,x)=>s+w[x.sev],0);
+  if(!words) return 0;
+  return Math.max(0,Math.round(100*Math.exp(-(sum/Math.max(words,80)*100)/28)));
+}
+const countWords = t => (t.match(/\p{L}+/gu)||[]).length;
+
+
+
+/* ---------- métricas anónimas (solo con permiso) ---------- */
+const CFG=Object.assign({endpoint:'',responsable:'el equipo de GenderLens',proposito:'mejorar la app',areas:[],cursos:[]},window.GL_CONFIG||{});
+CFG.endpoint=String(CFG.endpoint||'').trim();
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');
+const M={consent:store.get('gl_consent'),uid:store.get('gl_uid')||'',sid:rid().slice(0,8),q:[],pend:[],touched:false,lastTid:'',nudged:false,applied:0};
+try{M.q=JSON.parse(store.get('gl_queue')||'[]')}catch(e){M.q=[]}
+try{M.pend=JSON.parse(store.get('gl_pend')||'[]')}catch(e){M.pend=[]}
+state.tid=rid();
+const tracking=()=>M.consent==='si'&&!!CFG.endpoint&&!!M.uid;
+function track(e,c='',v='',x){
+  if(!tracking()) return;
+  const ev={t:Date.now(),s:M.sid,e,c:String(c??'')}; if(v!==''&&v!=null) ev.v=v; if(x) ev.x=x;
+  M.q.push(ev); if(M.q.length>500) M.q=M.q.slice(-500);
+  store.set('gl_queue',JSON.stringify(M.q));
+  clearTimeout(M.ft); M.ft=setTimeout(flush,5000);
+}
+function post(body){
+  return fetch(CFG.endpoint,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+}
+let flushing=false;
+async function flush(){
+  if(!CFG.endpoint||flushing||navigator.onLine===false) return;
+  flushing=true;
+  try{
+    while(M.pend.length){await post(M.pend[0]);M.pend.shift();store.set('gl_pend',JSON.stringify(M.pend))}
+    if(tracking()&&M.q.length){
+      const b=M.q.slice(0,100); await post({uid:M.uid,eventos:b});
+      M.q=M.q.slice(b.length); store.set('gl_queue',JSON.stringify(M.q));
+      if(M.q.length) setTimeout(flush,1500);
+    }
+  }catch(e){/* sin conexión: se reintenta más tarde */}
+  finally{flushing=false}
+}
+function submit(kind,obj){
+  M.pend.push({uid:M.consent==='si'?M.uid:'',[kind]:Object.assign({t:Date.now()},obj)});
+  if(M.pend.length>50) M.pend=M.pend.slice(-50);
+  store.set('gl_pend',JSON.stringify(M.pend)); flush();
+  return !!CFG.endpoint;
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+addEventListener('online',flush);
+let anT;
+function schedAnalysis(){
+  clearTimeout(anT);
+  if(!tracking()||!M.touched||state.words<15) return;
+  const send=()=>{const cats={};state.findings.forEach(f=>cats[f.cat]=(cats[f.cat]||0)+1);
+    const sig=state.tid+'|'+state.findings.length+'|'+state.score; if(sig===M.lastSig) return; M.lastSig=sig;
+    track('analisis',state.doc,state.score,{tid:state.tid,n:state.findings.length,w:state.words,l:state.lang,cats})};
+  if(state.tid!==M.lastTid){M.lastTid=state.tid;send()} else anT=setTimeout(send,8000);
+}
+
+/* ---------- editor ---------- */
+const txt=$('txt'), hl=$('hl'), pop=$('pop'), ed=$('ed'), ring=$('ring');
+const fkey = f => f.start+':'+f.text;
+const isFound = f => !state.lens || state.found.has(fkey(f));
+function renderHL(){
+  const t=state.text,f=state.findings;let h='',p=0;
+  f.forEach((x,i)=>{h+=esc(t.slice(p,x.start))+`<mark class="s${x.sev}${i===state.active?' on':''}${state.found.has(fkey(x))?' found':''}">${esc(t.slice(x.start,x.end))}</mark>`;p=x.end});
+  hl.innerHTML=h+esc(t.slice(p))+'\n\n'; hl.scrollTop=txt.scrollTop;
+}
+function renderMini(){
+  const L=Math.max(1,state.text.length);
+  $('mini').innerHTML=state.findings.map((f,i)=>isFound(f)?`<button class="s${f.sev}" style="top:calc(${(f.start/L*100).toFixed(2)}% - ${(f.start/L*8).toFixed(1)}px)" data-i="${i}" aria-label="Ir a «${esc(f.text)}»" title="${esc(f.text)}"></button>`:'').join('');
+}
+const VERD=[[90,'¡Impecable! Listo para entregar ✓'],[75,'Casi, solo unos retoques'],[50,'Vas bien, pero hay trabajo'],[0,'Muchos sesgos: ¡a por ellos!']];
+function renderPanel(){
+  const f=state.findings, words=state.words, sc=state.score;
+  const shown=f.filter(isFound).length;
+  $('wc').textContent = `${words} palabra${words===1?'':'s'} · ${f.length} sesgo${f.length===1?'':'s'} detectado${f.length===1?'':'s'}`+(state.lang==='en'?' · texto en inglés':'');
+  $('scoreT').textContent = words?(state.lens&&shown<f.length?'??':sc):'—';
+  const m=$('meter'); m.style.width=(words&&!(state.lens&&shown<f.length)?sc:0)+'%'; m.style.background=sc>=90?'var(--g)':sc>=60?'var(--y)':'var(--p)';
+  $('verdict').textContent = !words?'Pega un texto para empezar':state.lens&&shown<f.length?`Usa la lupa: llevas ${shown} de ${f.length}`:!f.length?'¡Ni un sesgo! Buen trabajo ✓':VERD.find(v=>sc>=v[0])[1];
+  const c={3:0,2:0,1:0};f.filter(isFound).forEach(x=>c[x.sev]++);
+  $('counts').innerHTML = words&&shown ? [3,2,1].map(s=>c[s]?`<span class="pill p${s}">${c[s]} ${SEV[s].toLowerCase()}</span>`:'').join('') : '';
+  const byCat={};f.filter(isFound).forEach(x=>byCat[x.cat]=(byCat[x.cat]||0)+1);
+  const max=Math.max(1,...Object.values(byCat));
+  $('cats').innerHTML = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="cat"><span>${esc(CATS[k])}</span><b>${v}</b><span class="tr"><i style="width:${v/max*100}%"></i></span></div>`).join('');
+  $('list').innerHTML = !words ? `<div class="empty">Prueba con un ejemplo de arriba o pega tu propio texto.</div>`
+   : !f.length ? `<div class="empty">No encontramos sesgos conocidos. Para una revisión más fina del contexto, pide a tu IA que lo reescriba.</div>`
+   : f.map((x,i)=>isFound(x)?`<div class="f k${x.sev}${i===state.active?' on':''}" style="--r:${(i%2?.8:-.8)}deg" data-i="${i}">
+      <div class="hd"><span class="pill p${x.sev}">${SEV[x.sev]} · ${esc(CATS[x.cat])}</span><button class="lnk" data-act="ign" data-i="${i}">Ignorar</button></div>
+      <q>${esc(x.text)}</q><p>${esc(x.why)}</p>
+      <div class="sugs">${x.sugs.map((s,j)=>`<button class="sug" data-act="apl" data-i="${i}" data-j="${j}">${esc(s)}</button>`).join('')}<button class="sug ai" data-act="ai" data-i="${i}">Reescribir la frase con IA</button></div></div>`
+     :`<div class="f hidden" style="--r:${(i%2?.8:-.8)}deg"><span class="pill" style="background:var(--paper);color:var(--ink)">Sesgo oculto</span><p class="hand" style="margin:8px 0 0">Pasa la lupa por el texto para descubrirlo</p></div>`).join('');
+  renderMini(); renderCmp();
+  $('lensMsg').textContent = state.lens ? (f.length ? (shown<f.length?`Pasa la lupa por el texto · ${shown}/${f.length} encontrados`:`¡Los ${f.length} encontrados! 🎉`) : 'Este texto no tiene sesgos que buscar') : '';
+}
+function run(){
+  state.text=txt.value;
+  const a=analyze(state.text); state.findings=a.findings; state.lang=a.lang;
+  state.words=countWords(state.text); state.score=scoreOf(state.findings,state.words);
+  const keys=new Set(state.findings.map(fkey)); state.found=new Set([...state.found].filter(k=>keys.has(k)));
+  if(state.active>=state.findings.length) state.active=-1;
+  renderHL(); renderPanel();
+  store.set('gl_draft',state.text); schedAnalysis();
+}
+txt.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(t.length>80)state.tid=rid()});
+let deb; txt.addEventListener('input',()=>{M.touched=true;state.active=-1;hidePop();clearTimeout(deb);deb=setTimeout(run,180);hl.textContent=txt.value+'\n\n'});
+txt.addEventListener('scroll',()=>{hl.scrollTop=txt.scrollTop;hidePop()});
+new ResizeObserver(()=>{hl.style.height=txt.offsetHeight+'px'}).observe(txt);
+function setText(v,{undo=true,fresh=false}={}){
+  if(undo){state.undo.push(txt.value);if(state.undo.length>60)state.undo.shift()}
+  M.touched=true;
+  if(fresh){state.ignored.clear();state.found.clear();state.allFound='';state.tid=rid()}
+  $('undo').disabled=!state.undo.length;
+  txt.value=v; hidePop(); run();
+}
+function applyOne(i,j){
+  const f=state.findings[i]; if(!f) return;
+  const s=f.sugs[j], t=state.text;
+  track('aplicar',f.cat,f.sev,{j}); if(++M.applied===3) nudge();
+  setText(t.slice(0,f.start)+s+t.slice(f.end));
+  txt.focus({preventScroll:true}); txt.setSelectionRange(f.start,f.start+s.length);
+  toast('Cambiado ✓');
+}
+function sel(i,{popup=true}={}){
+  const f=state.findings[i]; if(!f) return;
+  if(state.lens) state.found.add(fkey(f));
+  state.active=i; renderHL(); renderPanel();
+  {const c=document.querySelector(`.f[data-i="${i}"]`),L=$('list');if(c){const d=c.getBoundingClientRect().top-L.getBoundingClientRect().top;if(d<0||d>L.clientHeight-60)L.scrollTop+=d-8}}
+  const mk=hl.querySelectorAll('mark')[i];
+  if(mk && (mk.offsetTop<txt.scrollTop||mk.offsetTop>txt.scrollTop+txt.clientHeight-40)){txt.scrollTop=Math.max(0,mk.offsetTop-txt.clientHeight/3);hl.scrollTop=txt.scrollTop}
+  if(popup) showPop(i);
+}
+function showPop(i){
+  const f=state.findings[i], mk=hl.querySelectorAll('mark')[i]; if(!f||!mk) return;
+  pop.innerHTML=`<div class="row between"><span class="pill p${f.sev}">${SEV[f.sev]} · ${esc(CATS[f.cat])}</span><button class="lnk" data-act="close">Cerrar</button></div>
+    <p>${esc(f.why)}</p><div class="sugs">${f.sugs.map((s,j)=>`<button class="sug" data-act="apl" data-i="${i}" data-j="${j}">${esc(s)}</button>`).join('')}<button class="sug ai" data-act="ai" data-i="${i}">Frase con IA</button></div>
+    <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="lnk" data-act="ign" data-i="${i}">Ignorar</button></div>`;
+  pop.classList.remove('hide');
+  const top=mk.offsetTop-hl.scrollTop+mk.offsetHeight+8;
+  pop.style.top=Math.min(Math.max(8,top), ed.clientHeight-60)+'px';
+  pop.style.left=Math.max(8,Math.min(mk.offsetLeft, ed.clientWidth-pop.offsetWidth-8))+'px';
+}
+function hidePop(){pop.classList.add('hide')}
+txt.addEventListener('click',()=>{
+  const p=txt.selectionStart; if(txt.selectionEnd!==p) return;
+  const i=state.findings.findIndex(f=>p>=f.start&&p<=f.end);
+  if(i<0){hidePop();if(state.active>=0){state.active=-1;renderHL();renderPanel()}return}
+  sel(i);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop()});
+document.addEventListener('click',e=>{if(!pop.contains(e.target)&&e.target!==txt&&!e.target.closest('#list'))hidePop()});
+function onAct(e){
+  const b=e.target.closest('button[data-act]'); const card=e.target.closest('.f[data-i]');
+  if(b){const i=+b.dataset.i, a=b.dataset.act;
+    if(a==='apl') applyOne(i,+b.dataset.j);
+    else if(a==='ign'){track('ignorar',state.findings[i].cat);state.ignored.add(state.findings[i].key);state.active=-1;hidePop();run();toast('Ignorado')}
+    else if(a==='ai') aiSentence(i);
+    else if(a==='close') hidePop();
+  } else if(card) sel(+card.dataset.i);
+}
+$('list').addEventListener('click',onAct); pop.addEventListener('click',onAct);
+$('mini').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sel(+b.dataset.i)});
+const visibleIdx=()=>state.findings.map((f,i)=>isFound(f)?i:-1).filter(i=>i>=0);
+$('next').addEventListener('click',()=>{const v=visibleIdx();if(!v.length)return toast('No hay sesgos a la vista');const n=v.find(i=>i>state.active);sel(n??v[0])});
+$('prev').addEventListener('click',()=>{const v=visibleIdx();if(!v.length)return toast('No hay sesgos a la vista');const p=[...v].reverse().find(i=>i<state.active);sel(p??v[v.length-1])});
+function sugText(){let t=state.text;[...state.findings].filter(x=>x.sugs.length).sort((a,b)=>b.start-a.start).forEach(x=>{t=t.slice(0,x.start)+x.sugs[0]+t.slice(x.end)});return t}
+function applyAll(){
+  const n=state.findings.filter(x=>x.sugs.length).length; if(!n){toast('No hay sugerencias que aplicar');return}
+  track('aplicar_todo','',n);
+  setText(sugText()); toast(`${n} cambios aplicados. Repasa la concordancia de verbos y adjetivos.`);
+}
+$('applyAll').addEventListener('click',applyAll);
+$('useSug').addEventListener('click',()=>{applyAll();ed.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'})});
+$('copySug').addEventListener('click',()=>copy(sugText()));
+$('undo').addEventListener('click',()=>{if(!state.undo.length)return;txt.value=state.undo.pop();$('undo').disabled=!state.undo.length;hidePop();run()});
+$('clear').addEventListener('click',()=>{if(txt.value)setText('',{fresh:true});txt.focus()});
+$('docType').addEventListener('change',e=>{state.doc=e.target.value;store.set('gl_doc',state.doc);run()});
+$('style').addEventListener('change',e=>{state.style=e.target.value;store.set('gl_style',state.style);run()});
+
+/* ---------- modo lupa ---------- */
+function setLens(on){
+  if(state.lens&&!on&&state.findings.length&&state.allFound!==state.text) track('lupa','',Math.round(state.found.size/state.findings.length*100),{n:state.findings.length});
+  if(on&&!state.lens) track('modo_lupa');
+  state.lens=on; ed.classList.toggle('lens',on);
+  $('mLens').setAttribute('aria-pressed',on); $('mAll').setAttribute('aria-pressed',!on);
+  $('lensMsg').classList.toggle('hide',!on); ring.classList.add('hide'); hidePop();
+  if(on){state.found.clear();state.allFound='';state.active=-1}
+  renderHL(); renderPanel();
+  if(on) toast('Pasa la lupa (el ratón o el dedo) por el texto');
+}
+$('mAll').addEventListener('click',()=>setLens(false));
+$('mLens').addEventListener('click',()=>setLens(true));
+function lensAt(cx,cy){
+  const r=ed.getBoundingClientRect(); const x=cx-r.left, y=cy-r.top;
+  ring.style.left=x+'px'; ring.style.top=y+'px'; ring.classList.remove('hide');
+  let added=false;
+  hl.querySelectorAll('mark').forEach((m,i)=>{
+    const f=state.findings[i]; if(!f||state.found.has(fkey(f))) return;
+    for(const q of m.getClientRects()){const dx=Math.max(q.left-cx,0,cx-q.right), dy=Math.max(q.top-cy,0,cy-q.bottom); if(Math.hypot(dx,dy)<70){state.found.add(fkey(f));m.classList.add('found');added=true;break}}
+  });
+  if(added){renderPanel(); const n=state.findings.length; if(n&&state.found.size>=n&&state.allFound!==state.text){state.allFound=state.text;confetti();track('lupa','',100,{n});nudge();toast(`¡Has encontrado los ${n} sesgos!`)}}
+}
+ed.addEventListener('pointermove',e=>{if(state.lens)lensAt(e.clientX,e.clientY)});
+ed.addEventListener('pointerdown',e=>{if(state.lens)lensAt(e.clientX,e.clientY)});
+ed.addEventListener('pointerleave',()=>ring.classList.add('hide'));
+
+/* ---------- comparador ---------- */
+function renderCmp(){
+  const t=state.text, f=state.findings, box=$('cmp');
+  if(!state.words){box.innerHTML='<span class="sub">Aquí verás tu texto con los cambios marcados.</span>';return}
+  if(!f.length){box.textContent=t;return}
+  if(state.cmp==='new'){box.textContent=sugText();return}
+  let h='',p=0;
+  f.forEach(x=>{h+=esc(t.slice(p,x.start));h+=x.sugs.length?`<del>${esc(x.text)}</del> <ins>${esc(x.sugs[0])}</ins>`:`<mark>${esc(x.text)}</mark>`;p=x.end});
+  box.innerHTML=h+esc(t.slice(p));
+}
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{state.cmp=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCmp()}));
+
+/* ---------- ejemplos ---------- */
+const EX = {
+ trabajo:['trabajo',`Desde la prehistoria, la evolución del hombre ha estado ligada al uso de herramientas. Los hombres de ciencia del siglo XIX estudiaron cómo los derechos del hombre transformaron la sociedad.
+
+En este TFG se analizan las opiniones de los profesores y de los alumnos de tres institutos, así como de los padres. Las enfermeras del centro de salud colaboraron en la recogida de datos, y la presidente de la asociación de vecinos facilitó el acceso a los participantes.`],
+ email:['email',`Estimados profesores:
+
+Les escribo en nombre de los alumnos de tercero de Psicología para solicitar una tutoría conjunta sobre el TFG. Los delegados hemos recogido las dudas de todos. Las chicas de secretaría nos indicaron que escribiéramos directamente a los directores de departamento.
+
+Bienvenidos también los nuevos profesores asociados; la señorita Ruiz nos dijo que se incorporan este cuatrimestre.
+
+Un saludo,
+Delegación de tercero`],
+ oferta:['oferta',`Prácticas en marketing digital
+
+Se busca chico joven, dinámico y con buena presencia. Buscamos un líder nato, agresivo y competitivo, con disponibilidad total. El candidato seleccionado trabajará con los directores de cuenta y los clientes más importantes.
+
+Preferiblemente varón. Valoraremos que sea un auténtico ninja de las redes sociales.`]
+};
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{
+  const [d,t]=EX[b.dataset.ex]; track('ejemplo',b.dataset.ex); $('docType').value=state.doc=d; store.set('gl_doc',d); setText(t,{fresh:true}); txt.scrollTop=0;
+  if(state.lens){state.found.clear();renderHL();renderPanel()}
+}));
+
+/* ---------- archivos ---------- */
+async function readDocx(file){
+  const buf=new Uint8Array(await file.arrayBuffer()), dv=new DataView(buf.buffer);
+  let eocd=-1; for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+  if(eocd<0) throw new Error('El archivo .docx no es válido');
+  let p=dv.getUint32(eocd+16,true); const n=dv.getUint16(eocd+10,true); const dec=new TextDecoder();
+  for(let k=0;k<n;k++){
+    const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), el=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
+    const name=dec.decode(buf.subarray(p+46,p+46+nl));
+    if(name==='word/document.xml'){
+      const start=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true);
+      const data=buf.subarray(start,start+csize);
+      const xml = method===0 ? dec.decode(data) : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      const doc=new DOMParser().parseFromString(xml,'application/xml'), W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+      return [...doc.getElementsByTagNameNS(W,'p')].map(p=>{let s='';const walk=n=>{for(const c of n.childNodes){if(c.namespaceURI===W){if(c.localName==='t')s+=c.textContent;else if(c.localName==='tab')s+='\t';else if(c.localName==='br')s+='\n';else walk(c)}}};walk(p);return s}).join('\n');
+    }
+    p+=46+nl+el+cl;
+  }
+  throw new Error('No se encontró el texto del documento');
+}
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    let t;
+    if(/\.docx$/i.test(f.name)) t=await readDocx(f);
+    else if(/\.html?$/i.test(f.name)) t=new DOMParser().parseFromString(await f.text(),'text/html').body.innerText;
+    else if(/\.(pdf|doc|pages|odt)$/i.test(f.name)) throw new Error('Formato no compatible: guárdalo como .docx o .txt');
+    else t=await f.text();
+    setText(t.replace(/\r\n/g,'\n'),{fresh:true}); toast(`«${f.name}» cargado`); track('archivo',(f.name.split('.').pop()||'').toLowerCase().slice(0,6));
+  }catch(err){toast(err.message||'No se pudo leer el archivo')}
+  e.target.value='';
+});
+
+/* ---------- exportar ---------- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xffffffff;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xffffffff)>>>0};
+function zip(files){
+  const enc=new TextEncoder(), parts=[], cen=[]; let off=0;
+  for(const [name,str] of files){
+    const nb=enc.encode(name), data=enc.encode(str), crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(lh.buffer),nb,data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer),nb);
+    off+=30+nb.length+data.length;
+  }
+  const csize=cen.reduce((s,a)=>s+a.length,0), end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,csize,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(end.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function makeDocx(text){
+  const x=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const body=text.split('\n').map(l=>`<w:p><w:r><w:t xml:space="preserve">${x(l)}</w:t></w:r></w:p>`).join('');
+  return zip([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr/></w:body></w:document>`]
+  ]);
+}
+let downloads=null, sample=null;
+async function save(name,blob){
+  if(downloads){try{await downloads.save({filename:name,data:blob});return true}catch(e){toast('Descarga cancelada');return false}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true;
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado');return true}catch(e){toast('No se pudo copiar: selecciona y copia a mano');return false}}
+$('copy').addEventListener('click',()=>copy(txt.value));
+$('dlTxt').addEventListener('click',()=>save('genderlens.txt',new Blob([txt.value],{type:'text/plain;charset=utf-8'})));
+$('dlDocx').addEventListener('click',()=>save('genderlens.docx',makeDocx(txt.value)));
+
+
+
+/* ---------- IA: proveedores ---------- */
+const PROV = {
+  copy:{n:'Cualquier chat',d:'Copiar y pegar, sin clave',kind:'copy'},
+  claude:{n:'Claude integrado',d:'Dentro de claude.ai',kind:'claude'},
+  openai:{n:'OpenAI',d:'ChatGPT · API',kind:'oai',base:'https://api.openai.com/v1',model:'gpt-4o-mini',key:true,link:'https://platform.openai.com/api-keys'},
+  gemini:{n:'Google Gemini',d:'API de Gemini',kind:'oai',base:'https://generativelanguage.googleapis.com/v1beta/openai',model:'gemini-2.5-flash',key:true,link:'https://aistudio.google.com/apikey'},
+  anthropic:{n:'Anthropic',d:'Claude · API',kind:'anthropic',model:'claude-opus-5-5',key:true,link:'https://console.anthropic.com/'},
+  mistral:{n:'Mistral',d:'Le Chat · API',kind:'oai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest',key:true,link:'https://console.mistral.ai/'},
+  openrouter:{n:'OpenRouter',d:'Cientos de modelos',kind:'oai',base:'https://openrouter.ai/api/v1',model:'openrouter/auto',key:true,link:'https://openrouter.ai/keys'},
+  groq:{n:'Groq',d:'Modelos abiertos, rápido',kind:'oai',base:'https://api.groq.com/openai/v1',model:'llama-3.3-70b-versatile',key:true,link:'https://console.groq.com/keys'},
+  deepseek:{n:'DeepSeek',d:'API de DeepSeek',kind:'oai',base:'https://api.deepseek.com/v1',model:'deepseek-chat',key:true,link:'https://platform.deepseek.com/'},
+  ollama:{n:'Ollama',d:'IA local en tu equipo',kind:'oai',base:'http://localhost:11434/v1',model:'llama3.2',key:false},
+  lmstudio:{n:'LM Studio',d:'IA local en tu equipo',kind:'oai',base:'http://localhost:1234/v1',model:'',key:false},
+  custom:{n:'Otro compatible',d:'Cualquier API tipo OpenAI',kind:'oai',base:'',model:'',key:true}
+};
+const AI = Object.assign({p:'copy',keys:{},models:{},bases:{}}, (()=>{try{return JSON.parse(store.get('gl_ai')||'{}')}catch(e){return {}}})());
+const saveAI = () => store.set('gl_ai',JSON.stringify(AI));
+const cfg = () => {const p=PROV[AI.p]?AI.p:'copy', d=PROV[p];return {p,d,base:(AI.bases[p]||d.base||'').replace(/\/+$/,''),model:AI.models[p]||d.model||'',key:AI.keys[p]||''}};
+function renderProvs(){
+  const ids=Object.keys(PROV).filter(k=>k!=='claude'||sample);
+  $('provs').innerHTML=ids.map(k=>`<button class="prov" data-p="${k}" aria-pressed="${AI.p===k}">${esc(PROV[k].n)}<small>${esc(PROV[k].d)}</small></button>`).join('');
+  const c=cfg(), d=c.d; let h='';
+  if(d.kind==='copy') h=`<div class="notebox"><b>Sin claves ni registros.</b> Al pulsar un botón de IA, GenderLens prepara una instrucción con tu texto. La pegas en ChatGPT, Gemini, Claude, Copilot, Le Chat o el chat que uses, y luego pegas la respuesta en GenderLens.</div>`;
+  else if(d.kind==='claude') h=`<div class="notebox">Usa Claude directamente desde esta página de claude.ai, sin clave.</div>`;
+  else{
+    h=`<div class="form">
+      ${PROV[c.p].base!==undefined?`<label class="f2">Dirección de la API<input class="inp" id="fBase" value="${esc(c.base)}" placeholder="https://…/v1" ${c.p==='custom'||c.p==='ollama'||c.p==='lmstudio'?'':'readonly'}></label>`:''}
+      <label class="f2">Modelo<input class="inp" id="fModel" list="mList" value="${esc(c.model)}" placeholder="nombre del modelo"><datalist id="mList"></datalist></label>
+      ${d.key?`<label class="f2">Clave de API<input class="inp" id="fKey" type="password" autocomplete="off" value="${esc(c.key)}" placeholder="pega tu clave"></label>`:''}
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="fSave">Guardar</button>
+      ${d.kind==='oai'?'<button class="btn lite" id="fModels">Cargar modelos disponibles</button>':''}
+      <button class="btn lite" id="fTest">Probar conexión</button>
+      ${d.link?`<a class="btn lite" href="${d.link}" target="_blank" rel="noopener">Conseguir una clave</a>`:''}
+    </div>
+    <p class="status" id="fStatus"></p>
+    <div class="notebox">${c.p==='ollama'?'Para que el navegador pueda hablar con Ollama, arráncalo con la variable <code>OLLAMA_ORIGINS=*</code>. ':''}${c.p==='lmstudio'?'Activa el servidor local y la opción CORS en LM Studio. ':''}La clave se guarda solo en este navegador y se envía únicamente a ${esc(d.n)}. Si usas un ordenador compartido, bórrala al terminar.${d.key?' <button class="lnk" id="fDel">Borrar clave</button>':''}</div>`;
+  }
+  $('provForm').innerHTML=h;
+  $('provNow').textContent=d.n+(c.model&&d.kind!=='copy'&&d.kind!=='claude'?' · '+c.model:'');$('provNow2').textContent=$('provNow').textContent;
+}
+$('provs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;AI.p=b.dataset.p;saveAI();renderProvs()});
+$('provForm').addEventListener('click',async e=>{
+  const id=e.target.id, c=cfg();
+  const read=()=>{const p=c.p;if($('fBase')&&!$('fBase').readOnly)AI.bases[p]=$('fBase').value.trim();AI.models[p]=$('fModel').value.trim();if($('fKey'))AI.keys[p]=$('fKey').value.trim();saveAI();renderProvsKeep()};
+  if(id==='fSave'){read();toast('Configuración guardada')}
+  else if(id==='fDel'){delete AI.keys[c.p];saveAI();renderProvs();toast('Clave borrada')}
+  else if(id==='fModels'){read();const s=$('fStatus');s.textContent='Buscando modelos…';
+    try{const c2=cfg();const r=await fetch(c2.base+'/models',{headers:c2.key?{Authorization:'Bearer '+c2.key}:{}});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||'Error '+r.status);
+      const ms=(j.data||j.models||[]).map(m=>m.id||m.name).filter(Boolean).sort();$('mList').innerHTML=ms.map(m=>`<option value="${esc(m)}">`).join('');s.textContent=`${ms.length} modelos encontrados: escribe en «Modelo» para ver la lista.`}
+    catch(err){s.textContent='No se pudo obtener la lista: '+netErr(err)}}
+  else if(id==='fTest'){read();const s=$('fStatus');s.textContent='Probando…';
+    try{const r=await callModel('Responde solo con la palabra OK.');s.textContent='Conexión correcta. Respuesta: '+r.slice(0,60)}
+    catch(err){s.textContent='No funciona: '+netErr(err)}}
+});
+function renderProvsKeep(){const st=$('fStatus')?.textContent;renderProvs();if(st&&$('fStatus'))$('fStatus').textContent=st}
+const netErr = e => e instanceof TypeError ? 'no se pudo conectar (revisa la dirección, tu conexión o si el servicio permite llamadas desde el navegador).' : (e?.message||'error desconocido');
+
+async function callModel(prompt){
+  const c=cfg(), d=c.d;
+  if(d.kind==='claude'){ if(!sample) throw new Error('Claude integrado no está disponible aquí.'); return (await sample(prompt,{modelTier:'default'})).text }
+  if(d.key && !c.key) throw new Error(`Falta la clave de ${d.n}. Añádela en la pestaña IA.`);
+  if(!c.model && d.kind!=='anthropic') throw new Error('Falta el nombre del modelo. Añádelo en la pestaña IA.');
+  if(d.kind==='anthropic'){
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2026-10-21','anthropic-beta':'server-side-fallback-2026-07-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:c.model||'claude-opus-5-5',max_tokens:16000,fallbacks:'default',output_config:{effort:'medium'},messages:[{role:'user',content:prompt}]})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(r.status===401?'La clave no es válida.':(j.error?.message||'Error '+r.status));
+    if(j.stop_reason==='refusal') throw new Error('El modelo no ha podido procesar este texto.');
+    if(j.stop_reason==='max_tokens') throw new Error('El texto es demasiado largo: divídelo en partes.');
+    return (j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+  }
+  const r=await fetch(c.base+'/chat/completions',{method:'POST',headers:Object.assign({'content-type':'application/json'},c.key?{Authorization:'Bearer '+c.key}:{}),
+    body:JSON.stringify({model:c.model,messages:[{role:'user',content:prompt}]})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(r.status===401?'La clave no es válida.':(j.error?.message||j.message||'Error '+r.status));
+  const out=j.choices?.[0]?.message?.content;
+  if(out==null) throw new Error('La respuesta no tenía texto.');
+  return Array.isArray(out)?out.map(x=>x.text||'').join(''):out;
+}
+let dlgResolve=null;
+function copyFlow(prompt,title){
+  return new Promise((res,rej)=>{
+    $('aiDlgT').textContent=title; $('dlgPrompt').value=prompt; $('dlgAns').value='';
+    dlgResolve={res,rej}; $('aiDlg').showModal();
+  });
+}
+$('cpPrompt').addEventListener('click',async()=>{if(await copy($('dlgPrompt').value))toast('Instrucción copiada: pégala en tu chat de IA')});
+$('dlgOk').addEventListener('click',()=>{const v=$('dlgAns').value.trim();if(!v){toast('Pega primero la respuesta de la IA');return}$('aiDlg').close();dlgResolve?.res(v);dlgResolve=null});
+$('dlgCancel').addEventListener('click',()=>{$('aiDlg').close()});
+$('aiDlg').addEventListener('close',()=>{if(dlgResolve){dlgResolve.rej(new Error('cancelado'));dlgResolve=null}});
+async function askAI(prompt,title){
+  track('ia',AI.p||'',  '',{t:String(title||'').slice(0,40)});
+  return cfg().d.kind==='copy' ? copyFlow(prompt,title) : callModel(prompt);
+}
+
+/* ---------- IA: tareas ---------- */
+const STYLE_TXT={neutro:'Prioriza genéricos reales y sustantivos colectivos (el alumnado, la ciudadanía, el personal). Usa desdoblamientos solo cuando no haya alternativa natural.',
+  doble:'Prioriza desdoblamientos (las alumnas y los alumnos), alternando el orden con naturalidad, y combínalos con colectivos para no recargar el texto.',
+  nb:'Usa lenguaje no binario con morfema -e (les alumnes, todes) cuando haga falta un genérico de persona, y colectivos cuando sean naturales.'};
+const DOC_TXT={trabajo:'trabajo académico',email:'email',oferta:'oferta de empleo',redes:'texto para web o redes',otro:'documento'};
+function rewritePrompt(text){
+  return `Actúa como una editora experta en comunicación inclusiva y no sexista.
+Reescribe el texto de abajo (un ${DOC_TXT[state.doc]}) para eliminar sesgos de género: masculino genérico, androcentrismo ("el hombre" por humanidad), estereotipos y expresiones sexistas, trato asimétrico (señorita, "la mujer de"), profesiones estereotipadas, saludos que presuponen un género y, en ofertas de empleo, requisitos discriminatorios y lenguaje con codificación de género.
+
+Reglas:
+- Conserva el significado, los datos, el registro, el tono y el formato (párrafos, saltos de línea, listas).
+- Escribe en el mismo idioma que el original.
+- ${STYLE_TXT[state.style]}
+- No uses @ ni x. Cuida la concordancia de verbos y adjetivos.
+- No cambies referencias a personas concretas cuyo género se conoce.
+- Elimina los requisitos discriminatorios. No añadas información nueva.
+
+Responde SOLO con un objeto JSON válido (sin texto antes ni después, sin bloque de código) con esta forma:
+{"texto":"texto reescrito completo","resumen":"una o dos frases sobre los sesgos principales","cambios":[{"original":"fragmento original","nuevo":"fragmento nuevo","motivo":"explicación breve"}]}
+
+TEXTO:
+"""
+${text}
+"""`;
+}
+function parseJSON(s){
+  s=String(s).trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  const a=s.indexOf('{'),b=s.lastIndexOf('}');
+  if(a<0||b<a) throw new SyntaxError('sin JSON');
+  return JSON.parse(s.slice(a,b+1));
+}
+const clean = s => String(s).trim().replace(/^```\w*\s*/,'').replace(/\s*```$/,'').replace(/^["«“]|["»”]$/g,'').trim();
+let aiBusy=false;
+$('aiBtn').addEventListener('click',async()=>{
+  const text=txt.value.trim(); if(!text){toast('Primero escribe o pega un texto');return}
+  if(aiBusy) return; aiBusy=true; $('aiBtn').disabled=true;
+  $('aiStatus').textContent = cfg().d.kind==='copy' ? 'Sigue los pasos de la ventana.' : 'La IA está reescribiendo tu texto…';
+  try{
+    const ans=await askAI(rewritePrompt(text),'Reescribir el texto con tu IA');
+    let r; try{r=parseJSON(ans)}catch(e){r={texto:clean(ans),resumen:'La IA no devolvió la lista de cambios, solo el texto.',cambios:[]}}
+    if(!r.texto) throw new Error('La respuesta no incluía el texto reescrito.');
+    showAI(r); $('aiOut').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+    $('aiStatus').textContent='Listo. Revisa la propuesta antes de usarla.';
+  }catch(err){ $('aiStatus').textContent = err.message==='cancelado'?'':(err?.code==='rate_limited'?'Has alcanzado el límite de uso. Inténtalo más tarde.':'No se pudo completar: '+netErr(err)) }
+  finally{aiBusy=false;$('aiBtn').disabled=false}
+});
+function showAI(r){
+  $('aiOut').classList.remove('hide');
+  $('aiText').value=r.texto; $('aiSum').textContent=r.resumen||'';
+  $('aiChanges').innerHTML=(r.cambios||[]).map(c=>`<div class="chg"><del>${esc(c.original||'')}</del> → <ins>${esc(c.nuevo||'')}</ins><small>${esc(c.motivo||'')}</small></div>`).join('');
+}
+$('aiUse').addEventListener('click',()=>{setText($('aiText').value);toast('Versión cargada en el editor');ed.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'})});
+$('aiCopy').addEventListener('click',()=>copy($('aiText').value));
+$('aiDocx').addEventListener('click',()=>save('genderlens-reescrito.docx',makeDocx($('aiText').value)));
+function sentenceAt(t,s,e){let a=s;while(a>0&&!/[.!?\n]/.test(t[a-1]))a--;while(a<s&&/\s/.test(t[a]))a++;let b=e;while(b<t.length&&!/[.!?\n]/.test(t[b]))b++;if(b<t.length&&t[b]!=='\n')b++;return [a,b]}
+async function aiSentence(i){
+  const f=state.findings[i]; if(!f) return; hidePop();
+  const [a,b]=sentenceAt(state.text,f.start,f.end), frase=state.text.slice(a,b);
+  const prompt=`Reescribe solo esta frase para eliminar el sesgo de género en «${f.text}» (${CATS[f.cat]}: ${f.why}). ${STYLE_TXT[state.style]} Mantén el sentido, el tono y la concordancia de toda la frase. No uses @ ni x. Responde ÚNICAMENTE con la frase reescrita, sin comillas ni explicaciones.
+
+FRASE: ${frase}`;
+  try{
+    if(cfg().d.kind!=='copy') toast('Pidiendo a la IA una versión de la frase…');
+    const out=clean(await askAI(prompt,'Reescribir una frase con tu IA'));
+    if(!out) throw new Error('Respuesta vacía');
+    if(state.text.slice(a,b)!==frase) throw new Error('El texto ha cambiado mientras tanto. Vuelve a intentarlo.');
+    setText(state.text.slice(0,a)+out+state.text.slice(b));
+    txt.focus({preventScroll:true}); txt.setSelectionRange(a,a+out.length); toast('Frase reescrita');
+  }catch(err){ if(err.message!=='cancelado') toast('No se pudo: '+netErr(err)) }
+}
+
+
+
+/* ---------- aprende ---------- */
+const LK=['generico','andro','estereo','asim','prof','empleo','saludo','acc'];
+const LESSONS=[
+ {c:'var(--y)',t:'Masculino genérico',ex:'<s>Los alumnos</s> aprobados',why:'Usar el masculino para grupos mixtos hace que pensemos sobre todo en hombres: así lo muestran los estudios de psicolingüística.',good:'El alumnado aprobado · Quienes aprueben',try:'Los alumnos aprobados podrán elegir a sus tutores antes que los demás estudiantes.'},
+ {c:'var(--p)',t:'Androcentrismo',ex:'La historia <s>del hombre</s>',why:'Tomar al hombre como medida de lo humano deja a las mujeres fuera del relato, también en la ciencia y la historia.',good:'La historia de la humanidad · Los seres humanos',try:'La historia del hombre está marcada por la evolución del hombre primitivo y los hombres de ciencia.'},
+ {c:'var(--b)',t:'Estereotipos',ex:'Corre <s>como una niña</s>',why:'Asocian capacidades o tareas a un género («ayudar» en casa, «cosas de chicas») y las presentan como naturales.',good:'Comparte las tareas de casa · Corre sin fuerza',try:'Mi compañero ayuda en casa, pero dice que la cocina son cosas de mujeres.'},
+ {c:'var(--g)',t:'Trato asimétrico',ex:'El Dr. García y <s>la señorita</s> Ana',why:'Nombrar a los hombres por apellido o cargo y a las mujeres por nombre o estado civil les resta autoridad.',good:'El doctor García y la doctora Pérez',try:'Intervendrán el doctor García y la señorita Ana, la señora de Martínez.'},
+ {c:'var(--y)',t:'Profesiones y cargos',ex:'<s>La presidente</s> del tribunal',why:'Las formas femeninas existen y están en el diccionario. Y usar solo femenino para «enfermeras» refuerza estereotipos.',good:'La presidenta · El personal de enfermería',try:'La presidente del tribunal felicitó a las enfermeras y a la jefe de servicio.'},
+ {c:'var(--p)',t:'Ofertas y prácticas',ex:'Se busca <s>chico</s> con <s>buena presencia</s>',why:'Pedir un género, edad o aspecto es discriminatorio. Palabras como «agresivo» o «ninja» desaniman a muchas candidatas.',good:'Se busca persona con experiencia en atención al público',try:'Se busca chico con buena presencia, agresivo y competitivo. Preferiblemente varón.'},
+ {c:'var(--b)',t:'Saludos y fórmulas',ex:'<s>Estimados señores</s>:',why:'Dan por hecho que quien lee es un hombre. Muy habitual en emails al profesorado o a empresas.',good:'Estimado equipo · Buenos días',try:'Estimados profesores:\nMuy señores míos, bienvenidos a todos.'},
+ {c:'var(--g)',t:'Accesibilidad',ex:'<s>Querid@s alumn@s</s>',why:'La @ y la x no se pueden pronunciar y los lectores de pantalla no las leen bien. Excluyen a otras personas.',good:'Hola a toda la clase · Estimado alumnado',try:'Hola tod@s, recordad que l@s alumn@s y todxs l@s profes están invitad@s.'}
+];
+$('cards').innerHTML=LESSONS.map((l,i)=>`<div class="flip" data-k="${i}"><div class="in">
+  <div class="fa" style="background:${l.c}"><span class="tag">${esc(l.t)}</span><p class="ex">${l.ex}</p><button class="btn alt" data-fl="${i}">¿Por qué? Dale la vuelta</button></div>
+  <div class="fb2"><h3 style="font-size:20px;font-weight:900">${esc(l.t)}</h3><p>${esc(l.why)}</p><p class="hand" style="margin:2px 0 0">mejor así:</p><p class="good">${esc(l.good)}</p>
+   <div class="und" style="margin-top:auto" data-u="${i}"><span class="hand" style="font-size:20px">¿lo pillas?</span><button class="chip" data-und="1" data-i="${i}">👍 Sí</button><button class="chip" data-und="0" data-i="${i}">🤔 No del todo</button></div>
+   <div class="row"><button class="btn" data-try="${i}">Pruébalo en el editor</button><button class="btn alt" data-fl="${i}">Volver</button></div></div></div></div>`).join('');
+$('cards').addEventListener('click',e=>{
+  const f=e.target.closest('[data-fl]'), t=e.target.closest('[data-try]');
+  const u=e.target.closest('[data-und]');
+  if(u){const i=+u.dataset.i,ok=u.dataset.und==='1';track('entiendo',LK[i],ok?1:0);
+    u.parentElement.innerHTML=ok?'<span class="hand" style="font-size:20px">¡genial! 💪</span>':`<span class="sub">Normal, es lo que más cuesta.</span><button class="chip" data-askc="${i}">Pregúntaselo a tu IA</button>`;return}
+  const ac=e.target.closest('[data-askc]');
+  if(ac){$('askIn').value=`Explícame con ejemplos de la vida universitaria qué es el sesgo de género «${LESSONS[+ac.dataset.askc].t}» y cómo evitarlo al escribir.`;$('askIn').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});$('askIn').focus({preventScroll:true});return}
+  if(f){const c=$('cards').querySelector(`.flip[data-k="${f.dataset.fl}"]`);c.classList.toggle('on');if(c.classList.contains('on'))track('tarjeta',LK[+f.dataset.fl]);c.querySelector(c.classList.contains('on')?'.fb2 .btn':'.fa .btn').focus({preventScroll:true})}
+  else if(t){setText(LESSONS[+t.dataset.try].try,{fresh:true});location.hash='#revisar';setTimeout(()=>ed.scrollIntoView({block:'center'}),50)}
+});
+const QS=['¿El masculino genérico es incorrecto según la RAE?','¿Cómo escribo a mi tutor o tutora sin saber cómo se identifica?','¿Cómo hago inclusiva la bibliografía de mi TFG?','¿Qué diferencia hay entre lenguaje inclusivo y lenguaje no sexista?','¿Cómo redacto un CV sin sesgos de género?'];
+$('chips').innerHTML=QS.map((q,i)=>`<button class="chip" data-q="${i}">${esc(q)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){$('askIn').value=QS[+b.dataset.q];$('askIn').focus()}});
+$('askBtn').addEventListener('click',async()=>{
+  const q=$('askIn').value.trim(); if(!q){toast('Escribe una pregunta');return}
+  const out=$('askOut'), b=$('askBtn'); b.disabled=true; out.classList.remove('hide'); out.textContent=cfg().d.kind==='copy'?'Sigue los pasos de la ventana…':'Pensando…';
+  try{
+    const a=await askAI(`Eres una profesora universitaria experta en comunicación inclusiva y no sexista en español. Responde a la pregunta de un o una estudiante universitaria de forma clara, rigurosa y breve (máximo 180 palabras), con uno o dos ejemplos concretos. Si hay debate o varias posturas (por ejemplo, la de la RAE y la de las guías de igualdad de las universidades), explícalas con neutralidad. Responde en texto plano, sin formato Markdown.\n\nPREGUNTA: ${q}`,'Pregunta a tu IA');
+    out.textContent=clean(a).replace(/\*\*/g,'');
+  }catch(err){out.textContent=err.message==='cancelado'?'':'No se pudo: '+netErr(err);if(!out.textContent)out.classList.add('hide')}
+  finally{b.disabled=false}
+});
+
+/* ---------- RETOS ---------- */
+const HUNT = [
+ ['Los alumnos deberán entregar el trabajo antes del viernes.','trabajo'],
+ ['Se busca chico con buena presencia para atención al público.','oferta'],
+ ['La evolución del hombre se estudia en el primer trimestre.','trabajo'],
+ ['Las chicas de recepción os darán las acreditaciones.','email'],
+ ['Bienvenidos a la jornada de puertas abiertas.','email'],
+ ['La señorita Pérez es la nueva presidente del consejo.','email'],
+ ['Pedimos a todos que respeten el turno de palabra.','email'],
+ ['Los padres podrán recoger las notas el lunes.','email'],
+ ['No llores como una niña, que solo es un examen.','otro'],
+ ['Las enfermeras del hospital atendieron a cada paciente.','otro'],
+ ['Buscamos un perfil agresivo y competitivo para el equipo.','oferta'],
+ ['La plantilla celebrará la reunión en la sala grande.','email'],
+ ['El alumnado puede consultar sus notas en la plataforma.','trabajo'],
+ ['Los derechos del hombre inspiraron muchas constituciones.','trabajo'],
+ ['Mi padre ayuda en casa los fines de semana.','otro'],
+ ['La ciudadanía votó con una participación récord.','trabajo'],
+ ['Muy señores míos: les escribo para pedir información.','email'],
+ ['Los investigadores presentaron los resultados en el congreso.','trabajo'],
+ ['El equipo docente revisará las solicitudes en junio.','email'],
+ ['Esas son cosas de chicas, a nosotros no nos interesa.','otro']
+];
+const QUIZ = [
+ {q:'«Los profesores se reunirán mañana.»',o:['El profesorado se reunirá mañana.','Los profesores y profesoras se reunirá mañana.','Los profesores (también ellas) se reunirán mañana.'],e:'«El profesorado» incluye a todo el equipo docente y mantiene la concordancia.'},
+ {q:'Saludo para un email a tu clase:',o:['Hola a toda la clase:','Hola a todos:','Queridos alumnos:'],e:'«Toda la clase» incluye a todo el grupo sin desdoblar.'},
+ {q:'«La historia del hombre empieza en África.»',o:['La historia de la humanidad empieza en África.','La historia del hombre y la mujer empieza en África.','La historia del varón empieza en África.'],e:'«Humanidad» es el término que incluye a todas las personas.'},
+ {q:'¿Por qué conviene evitar «señorita»?',o:['Porque señala el estado civil solo de las mujeres.','Porque es una palabra demasiado larga.','Porque es un término en inglés.'],e:'A los hombres no se les llama «señorito»: es un trato asimétrico.'},
+ {q:'Oferta: «Se busca camarero joven y con buena presencia.»',o:['Se busca personal de sala con experiencia en atención al público.','Se busca camarera joven y con buena presencia.','Se busca camarero/a joven y guapo/a.'],e:'Se elimina el género y los requisitos de edad y aspecto, que son discriminatorios.'},
+ {q:'«Los ciudadanos tienen derecho a votar.»',o:['La ciudadanía tiene derecho a votar.','Los ciudadanos y ciudadanos tienen derecho a votar.','Los ciudadan@s tienen derecho a votar.'],e:'«Ciudadanía» es un colectivo natural. La @ no se puede leer en voz alta.'},
+ {q:'«Mi padre ayuda en casa.» ¿Qué transmite?',o:['Que las tareas de casa serían de otra persona y él solo colabora.','Que es muy trabajador.','Nada: es una frase neutra.'],e:'Mejor «Mi padre comparte las tareas de casa»: habla de corresponsabilidad.'},
+ {q:'«La presidente de la asociación abrió el acto.»',o:['La presidenta de la asociación abrió el acto.','El presidente de la asociación abrió el acto.','La presidente es la única forma correcta.'],e:'«Presidenta» está recogido en el diccionario y hace visible a la mujer en el cargo.'},
+ {q:'¿Qué palabra de esta oferta tiene codificación masculina? «Buscamos una persona agresiva y organizada.»',o:['agresiva','organizada','persona'],e:'Términos como «agresivo» o «dominante» reducen las candidaturas de mujeres. Mejor «resolutiva» o «con iniciativa».'},
+ {q:'«Las enfermeras atendieron a los pacientes.» (el equipo es mixto)',o:['El personal de enfermería atendió a los pacientes.','Las enfermeras atendieron a las pacientas.','Las enfermeras y el enfermero atendieron.'],e:'Usar el femenino para toda la profesión refuerza el estereotipo de que es «trabajo de mujeres».'},
+ {q:'«Bienvenidos al curso.»',o:['Te damos la bienvenida al curso.','Bienvenidos y bienvenidos al curso.','Bienvenid@s al curso.'],e:'Reformular con «te damos la bienvenida» evita el masculino genérico.'},
+ {q:'¿Qué es el «masculino genérico»?',o:['Usar el masculino para referirse a grupos de mujeres y hombres.','Usar palabras masculinas en textos técnicos.','Hablar solo de hombres.'],e:'Es la causa más común de sesgo: «los alumnos» para un grupo mixto invisibiliza a las alumnas.'}
+];
+const FIX = [
+ 'Los alumnos tienen que traer el material el lunes.',
+ 'Queridos compañeros: os esperamos en la cena de Navidad.',
+ 'Se necesita chica para trabajar en recepción.',
+ 'Los científicos descubrieron una nueva especie.',
+ 'El hombre moderno depende de la tecnología.',
+ 'Los vecinos se quejaron del ruido.',
+ 'Los trabajadores tendrán un día libre.',
+ 'La señorita López impartirá la charla.'
+];
+const arena=$('arena');
+let G=null, timerId=null;
+function startArena(){$('gameMenu').classList.add('hide');arena.classList.remove('hide');arena.scrollIntoView({block:'start'})}
+function endArena(){clearInterval(timerId);G=null;arena.classList.add('hide');$('gameMenu').classList.remove('hide');renderBest()}
+function head(title,i,n,extra=''){return `<div class="ghead"><div><p class="sub">${esc(title)} · ${i+1} de ${n}</p><p class="verdict">${G.pts} puntos ${extra}</p></div><button class="btn alt" data-g="quit">Salir</button></div>`}
+arena.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;
+  if(a==='quit') endArena();
+  else if(G?.type==='hunt') huntAct(a,b);
+  else if(G?.type==='quiz') quizAct(a,b);
+  else if(G?.type==='fix') fixAct(a,b);
+});
+/* caza el sesgo */
+$('startHunt').addEventListener('click',()=>{
+  const bias=shuffle(HUNT.filter(h=>analyze(h[0],h[1],null).findings.length)).slice(0,4), ok=shuffle(HUNT.filter(h=>!analyze(h[0],h[1],null).findings.length)).slice(0,2);
+  G={type:'hunt',items:shuffle([...bias,...ok]),i:0,pts:0,perfect:true};startArena();huntRound();
+});
+function huntRound(){
+  const [s,doc]=G.items[G.i]; const f=analyze(s,doc,null).findings;
+  const toks=[];const re=/[\p{L}\p{N}]+|[^\s\p{L}\p{N}]+/gu;let m;while((m=re.exec(s)))toks.push({t:m[0],s:m.index,e:m.index+m[0].length,w:/\p{L}/u.test(m[0])});
+  toks.forEach(t=>{t.f=f.findIndex(x=>t.s<x.end&&x.start<t.e)});
+  Object.assign(G,{f,toks,sel:new Set(),done:false,t0:Date.now(),left:25});
+  arena.innerHTML=head('Caza el sesgo',G.i,G.items.length)+`<div class="timer"><i id="tbar" style="width:100%"></i></div>
+   <p class="sub">Toca las palabras con sesgo de género. Si crees que la frase está bien, pulsa «Está bien».</p>
+   <div class="sent">${toks.map((t,k)=>t.w?`<button class="tok" data-g="tok" data-k="${k}">${esc(t.t)}</button>`:`<span class="punct">${esc(t.t)}</span>`).join('')}</div>
+   <div class="row"><button class="btn" data-g="check">Comprobar</button><button class="btn lite" data-g="clean">Está bien</button></div><div id="hfb"></div>`;
+  clearInterval(timerId);
+  timerId=setInterval(()=>{G.left--;const b=$('tbar');if(b)b.style.width=(G.left/25*100)+'%';if(G.left<=0){clearInterval(timerId);huntCheck(false)}},1000);
+}
+function huntAct(a,b){
+  if(a==='tok'&&!G.done){const k=+b.dataset.k;G.sel.has(k)?G.sel.delete(k):G.sel.add(k);b.classList.toggle('sel')}
+  else if(a==='check'&&!G.done) huntCheck(false);
+  else if(a==='clean'&&!G.done) huntCheck(true);
+  else if(a==='next'){G.i++;G.i<G.items.length?huntRound():gameEnd('Caza el sesgo')}
+}
+function huntCheck(saidClean){
+  clearInterval(timerId); G.done=true;
+  const f=G.f, sel=saidClean?new Set():G.sel;
+  const found=new Set(), fps=[];
+  sel.forEach(k=>{const t=G.toks[k];t.f>=0?found.add(t.f):fps.push(k)});
+  const missed=f.length-found.size, fast=(Date.now()-G.t0)<10000;
+  let pts=found.size*15-fps.length*5+(f.length===0&&saidClean?15:0);
+  if(f.length&&!missed&&!fps.length&&fast) pts+=5;
+  pts=Math.max(0,pts); G.pts+=pts;
+  const perfectRound = f.length ? (missed===0&&fps.length===0) : (saidClean||sel.size===0);
+  f.forEach((x,k)=>track('reto_cat',x.cat,found.has(k)?1:0)); if(perfectRound) G.ok=(G.ok||0)+1;
+  if(!perfectRound) G.perfect=false;
+  arena.querySelectorAll('.tok').forEach(el=>{const k=+el.dataset.k,t=G.toks[k];el.disabled=true;el.classList.remove('sel');
+    if(t.f>=0) el.classList.add(found.has(t.f)?'hit':'miss'); else if(sel.has(k)) el.classList.add('fp')});
+  const fixedS=f.length?[...f].sort((a,b)=>b.start-a.start).reduce((s,x)=>x.sugs[0]?s.slice(0,x.start)+x.sugs[0]+s.slice(x.end):s,G.items[G.i][0]):null;
+  $('hfb').innerHTML=`<div class="fb ${perfectRound?'good':'bad'}"><b>${perfectRound?(f.length?'¡Perfecto! Has cazado todos los sesgos.':'¡Bien visto! Esta frase no tiene sesgo.'):(f.length?`Encontrados ${found.size} de ${f.length}${fps.length?` · ${fps.length} palabra${fps.length>1?'s':''} sin sesgo marcada${fps.length>1?'s':''}`:''}`:'Esta frase no tenía sesgo de género.')}</b>
+   ${f.map(x=>`<p class="sub" style="margin:6px 0 0"><b>«${esc(x.text)}»</b>: ${esc(x.why)}</p>`).join('')}
+   ${fixedS?`<p style="margin:8px 0 0">Versión inclusiva: <b>${esc(fixedS)}</b></p>`:''}<p class="combo" style="margin:6px 0 0">+${pts} puntos${pts&&fast&&f.length&&perfectRound?' (incluye bonus por rapidez)':''}</p></div>
+   <div class="row" style="margin-top:10px"><button class="btn" data-g="next">${G.i+1<G.items.length?'Siguiente frase':'Ver resultado'}</button></div>`;
+  arena.querySelector('[data-g=check]')?.setAttribute('disabled','');arena.querySelector('[data-g=clean]')?.setAttribute('disabled','');
+  arena.querySelector('[data-g=next]').focus();
+}
+/* quiz */
+$('startQuiz').addEventListener('click',()=>{
+  G={type:'quiz',items:shuffle(QUIZ).slice(0,5).map(q=>({...q,ord:shuffle([0,1,2])})),i:0,pts:0,combo:0,right:0,perfect:true};startArena();quizRound();
+});
+function quizRound(){
+  const q=G.items[G.i]; G.done=false;
+  arena.innerHTML=head('¿Cuál es mejor?',G.i,G.items.length,G.combo>1?`<span class="combo">· racha ×${G.combo}</span>`:'')+
+   `<p class="verdict" style="font-size:22px;margin-top:14px">${esc(q.q)}</p><div class="opts">${q.ord.map(k=>`<button class="opt" data-g="opt" data-k="${k}">${esc(q.o[k])}</button>`).join('')}</div><div id="qfb"></div>`;
+}
+function quizAct(a,b){
+  if(a==='opt'&&!G.done){
+    G.done=true; const q=G.items[G.i], ok=+b.dataset.k===0;
+    arena.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.k===0)o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+    if(ok){G.combo++;G.right++;const p=10*Math.min(G.combo,3);G.pts+=p}else{G.combo=0;G.perfect=false}
+    $('qfb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?(G.combo>1?`¡Correcto! Racha ×${G.combo}`:'¡Correcto!'):'No es la mejor opción'}</b><p class="sub" style="margin:4px 0 0">${esc(q.e)}</p></div>
+     <div class="row" style="margin-top:10px"><button class="btn" data-g="next">${G.i+1<G.items.length?'Siguiente':'Ver resultado'}</button></div>`;
+    arena.querySelector('[data-g=next]').focus();
+  } else if(a==='next'){G.i++;G.i<G.items.length?quizRound():gameEnd('¿Cuál es mejor?')}
+}
+/* reescríbelo tú */
+$('startFix').addEventListener('click',()=>{G={type:'fix',items:shuffle(FIX).slice(0,4),i:0,pts:0,perfect:true};startArena();fixRound()});
+function fixRound(){
+  const s=G.items[G.i]; G.done=false; G.tried=false;
+  const f=analyze(s,'oferta',null).findings;
+  arena.innerHTML=head('Reescríbelo tú',G.i,G.items.length)+`<p class="sub" style="margin-top:12px">Reescribe esta frase sin sesgo de género:</p>
+   <p class="verdict" style="font-size:22px">${esc(s)}</p><p class="sub">Pista: fíjate en ${f.map(x=>`«${esc(x.text)}»`).join(', ')||'el conjunto de la frase'}.</p>
+   <textarea class="inp" id="fixIn" style="margin-top:10px;min-height:90px;font-size:18px">${esc(s)}</textarea>
+   <div class="row" style="margin-top:10px"><button class="btn" data-g="fcheck">Comprobar</button><button class="btn lite" data-g="fskip">Ver una solución</button></div><div id="ffb"></div>`;
+  $('fixIn').focus();
+}
+function fixAct(a){
+  const s=G.items[G.i];
+  if((a==='fcheck'||a==='fskip')&&!G.done){
+    const v=$('fixIn').value.trim(), f=analyze(v,'oferta',null).findings, orig=analyze(s,'oferta',null).findings;
+    const sol=[...orig].sort((a,b)=>b.start-a.start).reduce((t,x)=>x.sugs[0]?t.slice(0,x.start)+x.sugs[0]+t.slice(x.end):t,s);
+    if(a==='fskip'){G.done=true;G.perfect=false;orig.forEach(x=>track('reto_cat',x.cat,0));$('ffb').innerHTML=`<div class="fb"><b>Una posible solución</b><p style="margin:4px 0 0">${esc(sol)}</p></div><div class="row" style="margin-top:10px"><button class="btn" data-g="fnext">${G.i+1<G.items.length?'Siguiente':'Ver resultado'}</button></div>`;return}
+    if(v===s||countWords(v)<2){toast('Cambia la frase antes de comprobarla');return}
+    const ws=w=>new Set((w.toLowerCase().match(/\p{L}{4,}/gu)||[])), A=ws(s), Bw=ws(v), common=[...A].filter(w=>Bw.has(w)).length;
+    if(common/Math.max(1,A.size)<0.3){toast('Mantén el sentido de la frase original: reescríbela, no la cambies por otra');return}
+    if(f.length){G.perfect=false;if(!G.tried){G.tried=true;orig.forEach(x=>track('reto_cat',x.cat,0))}$('ffb').innerHTML=`<div class="fb bad"><b>Casi: todavía queda ${f.length===1?'un sesgo':f.length+' sesgos'}</b>${f.map(x=>`<p class="sub" style="margin:4px 0 0"><b>«${esc(x.text)}»</b>: ${esc(x.why)}</p>`).join('')}</div>`;return}
+    G.done=true;G.pts+=20;G.ok=(G.ok||0)+1;if(!G.tried)orig.forEach(x=>track('reto_cat',x.cat,1));
+    $('ffb').innerHTML=`<div class="fb good"><b>¡Sin sesgos! +20 puntos</b><p class="sub" style="margin:4px 0 0">Otra opción: ${esc(sol)}</p></div><div class="row" style="margin-top:10px"><button class="btn" data-g="fnext">${G.i+1<G.items.length?'Siguiente':'Ver resultado'}</button></div>`;
+    arena.querySelector('[data-g=fnext]').focus();
+  } else if(a==='fnext'){G.i++;G.i<G.items.length?fixRound():gameEnd('Reescríbelo tú')}
+}
+const BEST=(()=>{try{return JSON.parse(store.get('gl_best')||'{}')}catch(e){return {}}})();
+function renderBest(){[['hunt','bestHunt'],['quiz','bestQuiz'],['fix','bestFix']].forEach(([k,id])=>{$(id).textContent=BEST[k]!=null?`tu récord: ${BEST[k]} puntos`:'aún sin récord'})}
+function gameEnd(title){
+  clearInterval(timerId);
+  const pts=G.pts, perfect=G.perfect, kind=G.type, rec=BEST[kind]==null||pts>BEST[kind];
+  if(rec){BEST[kind]=pts;store.set('gl_best',JSON.stringify(BEST))}
+  track('reto',kind,pts,{ok:kind==='quiz'?G.right:(G.ok||0),total:G.items.length}); nudge();
+  arena.innerHTML=`<div class="end"><p class="sub">${esc(title)}</p><p class="bigs">${pts}</p><p class="verdict">${perfect?'¡Partida perfecta!':pts>=60?'¡Muy bien!':'¡Sigue practicando!'}</p>
+   <p class="hand">${rec?'¡nuevo récord!':`tu récord: ${BEST[kind]}`}</p>
+   <div class="row" style="justify-content:center"><button class="btn" id="again">Jugar otra vez</button><button class="btn alt" data-g="quit">Elegir otro reto</button></div></div>`;
+  if(perfect||rec) confetti();
+  $('again').addEventListener('click',()=>$({hunt:'startHunt',quiz:'startQuiz',fix:'startFix'}[kind]).click());
+}
+
+
+
+/* ---------- permiso ---------- */
+function setConsent(v){
+  M.consent=v; store.set('gl_consent',v);
+  if(v==='si'){ if(!M.uid){M.uid=rid();store.set('gl_uid',M.uid)} track('participa'); trackStart(); flush() }
+  else { M.q=[]; store.set('gl_queue','[]'); M.uid=''; store.set('gl_uid',null) }
+  $('consent').classList.add('hide'); renderPart();
+}
+function trackStart(){ track('inicio',matchMedia('(pointer:coarse)').matches?'movil':'ordenador','',{app:matchMedia('(display-mode: standalone)').matches?1:0}) }
+$('csTxt').textContent=`${cap(CFG.responsable)} recoge de forma anónima cómo se usa GenderLens (qué secciones usas, cuántos sesgos encuentras y corriges, cómo te van los retos) para ${CFG.proposito}. Nunca guardamos tus textos ni tu nombre. Puedes cambiar de opinión cuando quieras en «Opina».`;
+$('csYes').addEventListener('click',()=>{setConsent('si');toast('¡Gracias por participar!')});
+$('csNo').addEventListener('click',()=>setConsent('no'));
+function renderPart(){
+  const b=$('ppBtn'), t=$('ppTxt');
+  $('noEndpoint').classList.toggle('hide',!!CFG.endpoint);
+  if(!CFG.endpoint){t.textContent='Esta copia de GenderLens no está conectada a ningún registro: no se envía ningún dato de uso.';b.classList.add('hide');return}
+  b.classList.remove('hide');
+  if(M.consent==='si'){t.innerHTML='<b>Participas</b> en el registro anónimo de uso. ¡Gracias! Nos ayuda a saber qué funciona para aprender.';b.textContent='Dejar de participar';b.className='btn alt'}
+  else{t.innerHTML='<b>No participas</b> en el registro anónimo de uso. La encuesta y el buzón funcionan igual.';b.textContent='Quiero participar';b.className='btn pink'}
+}
+$('ppBtn').addEventListener('click',()=>{setConsent(M.consent==='si'?'no':'si');toast(M.consent==='si'?'Participas en el registro anónimo':'Ya no se registra tu uso')});
+function nudge(){
+  if(!CFG.endpoint||store.get('gl_survey')||M.nudged||store.get('gl_nudge')===new Date().toDateString()) return;
+  if(!$('consent').classList.contains('hide')) return;
+  M.nudged=true; store.set('gl_nudge',new Date().toDateString());
+  setTimeout(()=>$('nudge').classList.remove('hide'),1200);
+}
+$('nuGo').addEventListener('click',()=>$('nudge').classList.add('hide'));
+$('nuNo').addEventListener('click',()=>$('nudge').classList.add('hide'));
+
+/* ---------- encuesta ---------- */
+const SV=[
+ {k:'satisfaccion',type:'faces',t:'¿Cuánto te ha gustado GenderLens?',lo:'Nada',hi:'Me encanta'},
+ {k:'facilidad',type:'scale',t:'¿Te ha resultado fácil de usar?',lo:'Muy difícil',hi:'Muy fácil'},
+ {k:'comprension',type:'scale',t:'¿Te ha ayudado a entender qué es un sesgo de género?',lo:'Nada',hi:'Muchísimo'},
+ {k:'antes',type:'scale',t:'Antes de usar GenderLens, ¿sabías reconocer sesgos de género en un texto?',lo:'Nada',hi:'Perfectamente'},
+ {k:'despues',type:'scale',t:'¿Y ahora, después de usarla?',lo:'Nada',hi:'Perfectamente'},
+ {k:'recomendaria',type:'nps',t:'Del 0 al 10, ¿recomendarías GenderLens a tus compañeras y compañeros?',lo:'Nada probable',hi:'Seguro que sí'},
+ {k:'utiles',type:'multi',t:'¿Qué te ha resultado más útil? Marca todas las que quieras.',o:['Revisar textos','Modo lupa','Antes y después','Tarjetas de Aprende','Retos','Reescribir con IA']},
+ {k:'usara',type:'single',t:'¿Usarás GenderLens en tus trabajos o emails?',o:['Sí, seguro','Probablemente','No lo sé','Probablemente no']},
+ {k:'perfil',type:'perfil',t:'Cuéntanos un poco sobre ti (opcional)'},
+ {k:'comentario',type:'text',t:'¿Algo más que quieras contarnos? (opcional)'}
+];
+const GEN=['Mujer','Hombre','No binaria/o/e','Otro'];
+let sv={i:-1,a:{}};
+function svRender(){
+  const body=$('svBody'), n=SV.length;
+  $('svStep').textContent=sv.i<0?`${n} preguntas`:sv.i>=n?'¡Hecho!':`${sv.i+1} de ${n}`;
+  $('svBar').style.width=(sv.i<0?0:Math.min(sv.i,n)/n*100)+'%';
+  if(sv.i>=n) return;
+  if(sv.i<0){
+    const d=store.get('gl_survey');
+    body.innerHTML=`<p class="hand" style="margin:16px 0 4px">${d?'ya la respondiste, ¡gracias! 💛':'son 2 minutos, de verdad'}</p>
+     <p style="margin:0 0 14px">${d?`Respondiste la encuesta el ${new Date(+d).toLocaleDateString('es')}. Si quieres, puedes volver a responderla.`:'Cuéntanos qué te ha parecido GenderLens. Es anónima y no hay respuestas buenas ni malas.'}</p>
+     <button class="btn pink" data-s="start">${d?'Responder otra vez':'Empezar la encuesta'}</button>`;
+    return;
+  }
+  const q=SV[sv.i], a=sv.a[q.k];
+  let h=`<p class="verdict" style="margin:18px 0 14px">${esc(q.t)}</p>`;
+  if(['faces','scale','nps'].includes(q.type)){
+    const vals=q.type==='nps'?[...Array(11).keys()]:[1,2,3,4,5], faces=['😖','🙁','😐','🙂','🤩'];
+    h+=`<div class="scale ${q.type}" role="radiogroup" aria-label="${esc(q.t)}">${vals.map(v=>`<button role="radio" aria-checked="${a===v}" class="${a===v?'on':''}" data-s="val" data-v="${v}" aria-label="${v} de ${q.type==='nps'?10:5}">${q.type==='faces'?faces[v-1]:v}</button>`).join('')}</div>
+      <div class="scl"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div>`;
+  } else if(q.type==='single'){
+    h+=`<div class="opts" role="radiogroup">${q.o.map(o=>`<button role="radio" aria-checked="${a===o}" class="opt${a===o?' right':''}" data-s="val" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  } else if(q.type==='multi'){
+    const s=new Set(a||[]);
+    h+=`<div class="chips">${q.o.map(o=>`<button class="chip" aria-pressed="${s.has(o)}" data-s="tog" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  } else if(q.type==='perfil'){
+    const p=sv.a.perfil||{};
+    const sel=(k,lab,ops)=>`<label class="f2">${lab}<select id="sv_${k}"><option value="">Prefiero no decirlo</option>${ops.map(o=>`<option${p[k]===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+    h+=`<div class="form" style="margin-top:0">${sel('area','Área de estudios',CFG.areas)}${sel('curso','Curso',CFG.cursos)}${sel('genero','Género',GEN)}</div>`;
+  } else {
+    h+=`<textarea class="inp" id="svCom" maxlength="1500" placeholder="Escribe aquí (sin datos personales)…" aria-label="Comentario">${esc(sv.a.comentario||'')}</textarea>`;
+  }
+  const last=sv.i===n-1, auto=['faces','scale','nps','single'].includes(q.type);
+  h+=`<div class="svnav"><button class="btn alt" data-s="back">‹ Atrás</button>${auto&&a==null?'<span class="sub" style="align-self:center">Elige una opción</span>':`<button class="btn ${last?'pink':''}" data-s="next">${last?'Enviar encuesta':'Siguiente ›'}</button>`}</div>`;
+  body.innerHTML=h;
+}
+function svSave(){
+  const q=SV[sv.i]; if(!q) return;
+  if(q.type==='perfil') sv.a.perfil={area:$('sv_area').value,curso:$('sv_curso').value,genero:$('sv_genero').value};
+  if(q.type==='text') sv.a.comentario=$('svCom').value.trim();
+}
+const svFocus=()=>$('svBody').querySelector('.scale button,.opt,.chip,select,textarea,[data-s=next]')?.focus({preventScroll:true});
+$('svBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]'); if(!b) return; const a=b.dataset.s, q=SV[sv.i];
+  if(a==='start'){sv={i:0,a:{}};svRender();svFocus();return}
+  if(a==='back'){svSave();sv.i--;svRender();svFocus();return}
+  if(a==='val'){sv.a[q.k]=q.type==='single'?b.dataset.v:+b.dataset.v;svRender();setTimeout(()=>{if(SV[sv.i]===q){sv.i++;svRender();svFocus()}},300);return}
+  if(a==='tog'){const s=new Set(sv.a[q.k]||[]),v=b.dataset.v;s.has(v)?s.delete(v):s.add(v);sv.a[q.k]=[...s];b.setAttribute('aria-pressed',s.has(v));return}
+  if(a==='next'){svSave();if(sv.i===SV.length-1){svSubmit();return}sv.i++;svRender();svFocus()}
+});
+function svSubmit(){
+  const a=sv.a, p=a.perfil||{};
+  const ok=submit('encuesta',{satisfaccion:a.satisfaccion,facilidad:a.facilidad,comprension:a.comprension,antes:a.antes,despues:a.despues,
+    recomendaria:a.recomendaria,utiles:a.utiles||[],usara:a.usara||'',area:p.area||'',curso:p.curso||'',genero:p.genero||'',comentario:a.comentario||''});
+  store.set('gl_survey',String(Date.now())); sv.i=SV.length; svRender();
+  const up=a.antes&&a.despues&&a.despues>a.antes;
+  $('svBody').innerHTML=`<div class="end"><p class="bigs" aria-hidden="true">💛</p><p class="verdict">¡Gracias por responder!</p>
+    ${up?`<p class="hand">dices que has pasado de ${a.antes}/5 a ${a.despues}/5 reconociendo sesgos. ¡Eso es aprender!</p>`:''}
+    ${ok?'':'<p class="sub">Esta copia aún no está conectada a la hoja de resultados: tu respuesta se ha guardado en este dispositivo.</p>'}
+    <button class="btn alt" data-s="start">Responder otra vez</button></div>`;
+  $('nudge').classList.add('hide'); confetti();
+}
+
+/* ---------- buzón ---------- */
+const BX=[['💡','Idea'],['🐞','Algo falla'],['💬','Opinión'],['📚','Contenido']];
+let bxTipo='Idea';
+$('bxTipo').innerHTML=BX.map(([e,l])=>`<button class="chip" data-k="${l}" aria-pressed="${l===bxTipo}"><span aria-hidden="true">${e}</span> ${l}</button>`).join('');
+$('bxTipo').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;bxTipo=b.dataset.k;$('bxTipo').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+$('bxTxt').addEventListener('input',()=>{$('bxCount').textContent=`${$('bxTxt').value.length}/1500`;$('bxMsg').innerHTML=''});
+$('bxSend').addEventListener('click',()=>{
+  const ta=$('bxTxt'), t=ta.value.trim(); if(t.length<4){toast('Escribe tu mensaje primero');ta.focus();return}
+  const ok=submit('sugerencia',{tipo:bxTipo,texto:t});
+  ta.classList.add('flyaway'); $('bxSend').disabled=true;
+  setTimeout(()=>{ta.classList.remove('flyaway');ta.value='';$('bxCount').textContent='0/1500';$('bxSend').disabled=false;
+    $('bxMsg').innerHTML=`<p class="hand" style="margin:12px 0 0">¡Recibido! Gracias por ayudarnos a mejorar 💌</p>${ok?'':'<p class="sub">Esta copia aún no está conectada a la hoja de resultados: tu mensaje se ha guardado en este dispositivo.</p>'}`},reduced?0:800);
+});
+
+/* ---------- panel de resultados ---------- */
+const GAMES={hunt:'Caza el sesgo',quiz:'¿Cuál es mejor?',fix:'Reescríbelo tú'};
+const DOCS={trabajo:'TFG, ensayo o trabajo',email:'Email',oferta:'Oferta o prácticas',redes:'Redes o póster',otro:'Otro'};
+const DEV={movil:'Móvil o tablet',ordenador:'Ordenador'};
+const pct=x=>x==null||!isFinite(x)?'—':Math.round(x*100)+'%';
+const fmt=(x,d=1)=>x==null||!isFinite(x)?'—':(Math.round(x*10**d)/10**d).toLocaleString('es');
+const tile=(v,l,s='')=>`<div class="tile"><span>${esc(l)}</span><b>${v}</b>${s?`<small>${esc(s)}</small>`:''}</div>`;
+const nodata='<p class="sub">Aún no hay datos.</p>';
+function hbars(obj,names={},total=null){
+  const e=Object.entries(obj||{}).filter(([k,v])=>k!==''&&v>0).sort((a,b)=>b[1]-a[1]);
+  if(!e.length) return nodata;
+  const max=Math.max(...e.map(x=>x[1]));
+  return `<div class="hb">${e.map(([k,v])=>{const lab=names[k]||k, val=total?`${v} · ${pct(v/total)}`:String(v);
+    return `<div class="hbr" data-tip="${esc(lab)}: ${esc(val)}"><span>${esc(lab)}</span><span class="tr"><i style="width:${v/max*100}%"></i></span><b>${val}</b></div>`}).join('')}</div>`;
+}
+function duo(dicen={},detectan={}){
+  const keys=Object.keys(CATS).filter(k=>dicen[k]||detectan[k]);
+  if(!keys.length) return '<p class="sub">Aún no hay datos: aparecerán cuando el alumnado responda «¿Lo pillas?» en las tarjetas de Aprende o juegue a los retos.</p>';
+  const r=o=>o&&o.n?o.si/o.n:null;
+  return `<div class="lg"><span><i style="background:var(--c1)"></i>Dicen que lo entienden (tarjetas)</span><span><i style="background:var(--c2)"></i>Lo detectan en los retos</span></div>
+   <div class="hb">${keys.map(k=>{const a=r(dicen[k]),b=r(detectan[k]);
+    return `<div class="hbr"><span>${esc(CATS[k])}</span><span class="trs">
+      <span class="tr" data-tip="${esc(CATS[k])} · dicen que lo entienden: ${pct(a)} (${dicen[k]?.n||0} respuestas)"><i style="width:${(a||0)*100}%"></i></span>
+      <span class="tr" data-tip="${esc(CATS[k])} · lo detectan en los retos: ${pct(b)} (${detectan[k]?.n||0} intentos)"><i class="c2" style="width:${(b||0)*100}%"></i></span></span>
+      <b>${pct(a)} · ${pct(b)}</b></div>`}).join('')}</div>`;
+}
+function cols(d=[]){
+  if(!d.some(x=>x[1])) return nodata;
+  const max=Math.max(...d.map(x=>x[1])), f=s=>new Date(s+'T12:00').toLocaleDateString('es',{day:'numeric',month:'short'});
+  return `<p class="sub" style="margin-top:10px">Máximo: ${max} estudiante${max===1?'':'s'} en un día</p>
+   <div class="cols" role="img" aria-label="Estudiantes distintos por día en los últimos 30 días">${d.map(([day,v])=>`<span class="col" data-tip="${f(day)}: ${v} estudiante${v===1?'':'s'}"><i style="height:${v/max*100}%"></i></span>`).join('')}</div>
+   <div class="colx"><span>${f(d[0][0])}</span><span>hoy</span></div>`;
+}
+function retosTable(r={}){
+  const e=Object.entries(r); if(!e.length) return nodata;
+  return `<table class="tbl"><thead><tr><th>Reto</th><th class="n">Partidas</th><th class="n">Aciertos</th><th class="n">Puntos medios</th></tr></thead><tbody>${e.map(([k,g])=>`<tr><td>${esc(GAMES[k]||k)}</td><td class="n">${g.partidas}</td><td class="n">${pct(g.total?g.ok/g.total:null)}</td><td class="n">${fmt(g.partidas?g.puntos/g.partidas:null,0)}</td></tr>`).join('')}</tbody></table>`;
+}
+function notes(list){
+  if(!list?.length) return nodata;
+  return `<div class="notes">${list.map((n,i)=>`<div class="f k${[2,3,1][i%3]}" style="--r:${i%2?.8:-.8}deg"><div class="hd">${n.tipo?`<span class="pill p2">${esc(n.tipo)}</span>`:'<span></span>'}<span class="sub">${new Date(n.fecha).toLocaleDateString('es')}</span></div><p style="margin:8px 0 0;white-space:pre-wrap">${esc(String(n.texto).replace(/^'(?=[=+\-@])/,''))}</p></div>`).join('')}</div>`;
+}
+function renderStats(s){
+  const u=s.uso||{}, el=s.eligen||{}, en=s.entienden||{}, q=s.encuesta||{}, sg=s.sugerencias||{}, N=u.estudiantes||0, tx=u.textos||{}, lp=en.lupa||{};
+  const provs=Object.fromEntries(Object.keys(s.ia||{}).map(k=>[k,PROV[k]?.n||k]));
+  $('pnOut').innerHTML=`
+  <div class="row between" style="margin-top:20px"><p class="sub">Actualizado: ${new Date(s.actualizado).toLocaleString('es')}</p>
+   <div class="row"><button class="btn alt" id="pnRe">Actualizar</button>${/^https:\/\/docs\.google\.com\//.test(s.hoja||'')?`<a class="btn green" href="${esc(s.hoja.replace(/\/edit.*$/,'')+'/export?format=xlsx')}" target="_blank" rel="noopener">Descargar en Excel</a><a class="btn alt" href="${esc(s.hoja)}" target="_blank" rel="noopener">Abrir la hoja de Google</a>`:''}<button class="btn alt" id="pnOff">Salir</button></div></div>
+  <div class="tiles">${tile(N,'Estudiantes','que participan en el registro')}${tile(u.sesiones||0,'Sesiones')}${tile(tx.n||0,'Textos revisados')}${tile(u.corregidos||0,'Sesgos corregidos')}${tile(q.n||0,'Encuestas')}${tile(sg.n||0,'Sugerencias')}</div>
+  <section class="card pnsec"><h2>Uso diario</h2><p class="sub">Estudiantes distintos por día, últimos 30 días.</p>${cols(u.dias)}
+   <div class="two" style="margin-top:22px"><div><h3>Dispositivo</h3>${hbars(u.dispositivos,DEV)}</div><div><h3>Tipo de texto que revisan</h3>${hbars(u.tiposTexto,DOCS)}</div></div></section>
+  <section class="card pnsec"><h2>¿Eligen corregir los sesgos?</h2>
+   <div class="tiles">${tile(pct(N?el.estudiantes/N:null),'Aplican correcciones',`${el.estudiantes||0} de ${N} estudiantes`)}${tile(tx.inicial!=null?`${fmt(tx.inicial,0)} → ${fmt(tx.final,0)}`:'—','Nota media del texto','al empezar → al terminar (sobre 100)')}${tile(pct(tx.mejoran),'Textos que mejoran',tx.conSesgos?`de ${tx.conSesgos} textos con sesgos`:'')}${tile(fmt(u.sesgosPorTexto),'Sesgos por revisión','de media')}</div>
+   <div class="two" style="margin-top:22px"><div><h3>Correcciones por tipo de sesgo</h3>${hbars(el.porCategoria,CATS)}</div><div><h3>Sesgos que deciden ignorar</h3>${hbars(el.ignorados,CATS)}</div></div></section>
+  <section class="card pnsec"><h2>¿Entienden los sesgos?</h2>
+   <div class="tiles">${tile(pct(N?en.aprendieron/N:null),'Estudian las tarjetas',`${en.aprendieron||0} estudiantes`)}${tile(pct(N?en.jugaron/N:null),'Juegan a los retos',`${en.jugaron||0} estudiantes`)}${tile(lp.veces||0,'Búsquedas con la lupa',lp.media!=null?`encuentran el ${pct(lp.media/100)} de los sesgos`:'')}${tile(lp.completas||0,'Lupas completas','encuentran todos los sesgos')}</div>
+   <h3 style="margin-top:22px">Comprensión por tipo de sesgo</h3>${duo(en.dicen,en.detectan)}
+   <h3 style="margin-top:22px">Retos</h3>${retosTable(s.retos)}</section>
+  <section class="card pnsec"><h2>Encuesta de satisfacción</h2>
+   ${q.n?`<div class="tiles">${tile(`${fmt(q.satisfaccion)}/5`,'Satisfacción')}${tile(`${fmt(q.facilidad)}/5`,'Facilidad de uso')}${tile(`${fmt(q.comprension)}/5`,'Ayuda a entender')}${tile(q.nps==null?'—':(q.nps>0?'+':'')+q.nps,'Recomendación (NPS)',`de −100 a +100 · ${q.npsN} respuestas`)}</div>
+   <h3 style="margin-top:22px">Saben reconocer sesgos: antes y después</h3>
+   <div class="hb"><div class="hbr" data-tip="Antes: ${fmt(q.antes)} de 5"><span>Antes de usar la app</span><span class="tr"><i class="c2" style="width:${(q.antes||0)/5*100}%"></i></span><b>${fmt(q.antes)}/5</b></div>
+    <div class="hbr" data-tip="Ahora: ${fmt(q.despues)} de 5"><span>Ahora</span><span class="tr"><i style="width:${(q.despues||0)/5*100}%"></i></span><b>${fmt(q.despues)}/5</b></div></div>
+   <p class="sub" style="margin-top:8px">${pct(q.mejoran)} dice reconocer mejor los sesgos después de usar GenderLens (${q.pares} respuestas).</p>
+   <div class="two" style="margin-top:22px"><div><h3>Lo más útil</h3>${hbars(q.utiles,{},q.n)}</div><div><h3>¿La usarán en sus trabajos?</h3>${hbars(q.usara,{},q.n)}</div></div>
+   <div class="two" style="margin-top:22px"><div><h3>Área de estudios</h3>${hbars(q.area,{},q.n)}</div><div><h3>Curso</h3>${hbars(q.curso,{},q.n)}<h3 style="margin-top:18px">Género</h3>${hbars(q.genero,{},q.n)}</div></div>
+   <h3 style="margin-top:22px">Comentarios</h3>${notes(q.comentarios)}`:nodata}</section>
+  <section class="card pnsec"><h2>Buzón de sugerencias</h2>${hbars(sg.porTipo)}<h3 style="margin-top:22px">Últimos mensajes</h3>${notes(sg.ultimas)}</section>
+  <section class="card pnsec"><h2>Uso de la IA</h2><p class="sub">Veces que se pidió ayuda a una IA, por proveedor.</p>${hbars(s.ia,provs)}</section>`;
+  $('pnRe').addEventListener('click',()=>pnLoad(sessionStorage.getItem('gl_pk')));
+  $('pnOff').addEventListener('click',()=>{sessionStorage.removeItem('gl_pk');$('pnOut').innerHTML='';$('pnLogin').classList.remove('hide');$('pnKey').value=''});
+}
+async function pnLoad(clave){
+  const st=$('pnStatus'); if(!clave) return;
+  st.textContent='Cargando resultados…';
+  try{
+    const r=await fetch(CFG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion:'stats',clave})});
+    const d=await r.json();
+    if(!d.ok){st.textContent=d.error==='clave'?'Clave incorrecta.':'No se pudieron leer los resultados.';sessionStorage.removeItem('gl_pk');return}
+    try{sessionStorage.setItem('gl_pk',clave)}catch(e){}
+    st.textContent=''; $('pnLogin').classList.add('hide'); renderStats(d.stats);
+  }catch(e){st.textContent='No se pudo conectar. Revisa la URL de config.js y que la implementación del Apps Script tenga acceso «Cualquier usuario».'}
+}
+$('pnForm').addEventListener('submit',e=>{e.preventDefault();pnLoad($('pnKey').value.trim())});
+if(!CFG.endpoint){$('pnInfo').textContent='Esta copia aún no está conectada a una hoja de resultados. Sigue los pasos de LEEME-METRICAS.txt y pega la URL del Apps Script en config.js.';$('pnForm').classList.add('hide')}
+const tip=document.createElement('div');tip.id='tip';tip.className='hide';tip.setAttribute('aria-hidden','true');document.body.append(tip);
+$('pnOut').addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.classList.add('hide');return}
+  tip.textContent=t.dataset.tip;tip.classList.remove('hide');tip.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(e.clientY+18)+'px'});
+$('pnOut').addEventListener('pointerleave',()=>tip.classList.add('hide'));
+
+/* ---------- código QR (sin dependencias; modo byte, corrección M, versiones 1–10) ---------- */
+const QR=(()=>{
+  // [bloques cortos, datos por bloque corto, bloques largos, datos por bloque largo, ecc por bloque]
+  const BLK=[null,[1,16,0,0,10],[1,28,0,0,16],[1,44,0,0,26],[2,32,0,0,18],[2,43,0,0,24],[4,27,0,0,16],[4,31,0,0,18],[2,38,2,39,22],[3,36,2,37,22],[4,43,1,44,26]];
+  const ALIGN=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x}return z&255};
+  function divisor(d){const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r}
+  function remainder(data,div){const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
+  function encode(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    let ver=0;
+    for(let v=1;v<=10;v++){const [a,b,c,d]=BLK[v],cap=a*b+c*d,bits=4+(v<10?8:16)+8*bytes.length;if(bits<=cap*8){ver=v;break}}
+    if(!ver) throw new Error('Texto demasiado largo para el QR');
+    const [na,da,nb,db,ec]=BLK[ver], cap=na*da+nb*db, size=ver*4+17;
+    // bits de datos
+    const bb=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bb.push((v>>>i)&1)};
+    put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+    put(0,Math.min(4,cap*8-bb.length));while(bb.length%8)bb.push(0);
+    const data=[];for(let i=0;i<bb.length;i+=8)data.push(bb.slice(i,i+8).reduce((a,b)=>a*2+b,0));
+    for(let p=0;data.length<cap;p^=1)data.push(p?0x11:0xec);
+    // bloques + corrección de errores, intercalados
+    const blocks=[],div=divisor(ec);let k=0;
+    for(let i=0;i<na+nb;i++){const len=i<na?da:db;const d=data.slice(k,k+len);k+=len;blocks.push({d,e:remainder(d,div)})}
+    const cw=[];for(let i=0;i<Math.max(da,db);i++)blocks.forEach(b=>{if(i<b.d.length)cw.push(b.d[i])});
+    for(let i=0;i<ec;i++)blocks.forEach(b=>cw.push(b.e[i]));
+    // matriz
+    const M=Array.from({length:size},()=>new Array(size).fill(false)), F=Array.from({length:size},()=>new Array(size).fill(false));
+    const set=(x,y,v)=>{M[y][x]=v;F[y][x]=true};
+    for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    [[3,3],[size-4,3],[3,size-4]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size){const d=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,d!==2&&d!==4)}}});
+    const al=ALIGN[ver],L=al.length;
+    for(let i=0;i<L;i++)for(let j=0;j<L;j++){if((i===0&&j===0)||(i===0&&j===L-1)||(i===L-1&&j===0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+    const format=mask=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const bits=((d<<10)|r)^0x5412,g=i=>((bits>>>i)&1)===1;
+      for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+      for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+    format(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1f25);const bits=(ver<<12)|r;for(let i=0;i<18;i++){const b=((bits>>>i)&1)===1,a=size-11+i%3,c=Math.floor(i/3);set(a,c,b);set(c,a,b)}}
+    let bi=0;
+    for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-v:v;if(!F[y][x]&&bi<cw.length*8){M[y][x]=((cw[bi>>>3]>>>(7-(bi&7)))&1)===1;bi++}}}
+    const MASKS=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const applyMask=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&MASKS[m](x,y))M[y][x]=!M[y][x]};
+    const penalty=()=>{let p=0;
+      for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?M[b][a]:M[a][b],pc=t?M[b-1][a]:M[a][b-1];if(c===pc){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+      let dark=0;M.forEach(r=>r.forEach(v=>dark+=v));p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bestP=Infinity;
+    for(let m=0;m<8;m++){applyMask(m);format(m);const p=penalty();if(p<bestP){bestP=p;best=m}applyMask(m)}
+    applyMask(best);format(best);
+    return M;
+  }
+  function svg(text,{fg='#121212',bg='#ffffff',quiet=4}={}){
+    const M=encode(text),n=M.length+quiet*2;let d='';
+    M.forEach((r,y)=>r.forEach((v,x)=>{if(v)d+=`M${x+quiet} ${y+quiet}h1v1h-1z`}));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="${bg}"/><path d="${d}" fill="${fg}"/></svg>`;
+  }
+  return {encode,svg};
+})();
+
+/* ---------- instalar y compartir ---------- */
+{
+  const ua=navigator.userAgent;
+  const os=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/android/i.test(ua)?'android':'pc';
+  document.querySelector(`.os[data-os="${os}"]`)?.classList.add('mine');
+  $('instDone').classList.toggle('hide',!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true));
+  const local=/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname);
+  const here=/^https?:$/.test(location.protocol)&&!local&&!window.claude ? location.origin+location.pathname.replace(/index\.html$/,'') : '';
+  const start=String(CFG.url||'').trim()||here;
+  if(!start){$('qrWarn').textContent='Estás viendo una copia de prueba (en tu ordenador o dentro de Claude). Cuando publiques la app, el QR usará su dirección automáticamente. También puedes escribirla aquí abajo, o en config.js (campo «url») para que quede fija.';$('qrWarn').classList.remove('hide')}
+  $('qrUrl').value=start;
+  const renderQR=()=>{
+    const u=$('qrUrl').value.trim();
+    $('purl').textContent=u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+    if(!u){$('qr').innerHTML='<p class="sub" style="padding:50px 10px;color:#585d68">Escribe la dirección de la app para generar el QR.</p>';return}
+    try{$('qr').innerHTML=QR.svg(u);$('qr').firstChild.setAttribute('role','img');$('qr').firstChild.setAttribute('aria-label','Código QR de '+u)}
+    catch(e){$('qr').innerHTML=`<p class="sub" style="padding:50px 10px">${esc(e.message)}</p>`}
+  };
+  renderQR(); $('qrUrl').addEventListener('input',renderQR);
+  const need=()=>{const u=$('qrUrl').value.trim();if(!u){toast('Escribe primero la dirección de la app');$('qrUrl').focus()}return u};
+  $('qrCopy').addEventListener('click',()=>{const u=need();if(u)copy(u)});
+  if(navigator.share){$('qrShare').classList.remove('hide');$('qrShare').addEventListener('click',()=>{const u=need();if(u)navigator.share({title:'GenderLens',text:'Detecta y corrige sesgos de género en tus trabajos, emails y CV',url:u}).catch(()=>{})})}
+  $('qrPng').addEventListener('click',()=>{
+    const u=need(); if(!u) return;
+    const M=QR.encode(u),q=4,s=16,n=(M.length+q*2)*s,c=document.createElement('canvas');c.width=c.height=n;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n,n);x.fillStyle='#121212';
+    M.forEach((r,y)=>r.forEach((v,i)=>{if(v)x.fillRect((i+q)*s,(y+q)*s,s,s)}));
+    c.toBlob(b=>save('genderlens-qr.png',b),'image/png');
+  });
+  $('qrPrint').addEventListener('click',()=>{if(!$('qrUrl').value.trim()){need();return}window.print()});
+  $('instNow').addEventListener('click',()=>$('install').click());
+}
+
+/* ---------- navegación ---------- */
+const VIEWS=['revisar','aprende','retos','ia','opina','instalar','panel'];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'revisar';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='ia') renderProvs(); if(v==='retos') renderBest(); if(v==='opina'){svRender();renderPart()}
+  if(v==='panel'){$('consent').classList.add('hide');const k=sessionStorage.getItem('gl_pk');if(k&&CFG.endpoint&&!$('pnOut').innerHTML)pnLoad(k)}
+  $('provNow2').textContent=$('provNow').textContent;
+  hidePop(); window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- instalación como app ---------- */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').classList.remove('hide');$('instNow').classList.remove('hide')});
+$('install').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('install').classList.add('hide')}});
+addEventListener('appinstalled',()=>{$('install').classList.add('hide');$('instNow').classList.add('hide');toast('GenderLens instalada')});
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.claude){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+if(window.claude?.use){
+  claude.use('sample').then(s=>{if(s){sample=s;if(!store.get('gl_ai'))AI.p='claude';renderProvs()}}).catch(()=>{});
+  claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
+  claude.use('desktop').then(async d=>{const st=await d?.install?.state?.();const b=$('install');if(st==='available'){b.classList.remove('hide');b.onclick=()=>d.install.request()}}).catch(()=>{});
+}
+
+/* ---------- inicio ---------- */
+state.doc=store.get('gl_doc')||'trabajo';state.style=store.get('gl_style')||'neutro';
+$('docType').value=state.doc;$('style').value=state.style;
+const draft=store.get('gl_draft');
+if(!draft){txt.value=EX.trabajo[1];state.doc='trabajo';$('docType').value='trabajo'}else txt.value=draft;
+renderProvs(); route(); run(); renderPart();
+if(CFG.endpoint){ if(!M.consent&&location.hash!=='#panel') setTimeout(()=>{if(location.hash!=='#panel')$('consent').classList.remove('hide')},1500); if(tracking()) trackStart(); flush(); }
+}
+</script>
+</body>
+</html>

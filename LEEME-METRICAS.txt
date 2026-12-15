@@ -1,0 +1,59 @@
+GenderLens · Cómo activar las métricas, la encuesta y el buzón
+================================================================
+
+Los datos se guardan en una hoja de Google tuya (gratis). Se hace una sola vez y tarda unos 10 minutos.
+
+PASO 1 · Crear la hoja y el registro
+  1. Entra en https://sheets.new (con tu cuenta de Google) y ponle un nombre, por ejemplo «GenderLens resultados».
+  2. En el menú: Extensiones → Apps Script.
+  3. Borra el código que aparece y pega TODO el contenido de metricas/Codigo.gs.
+  4. En la línea  const CLAVE = 'cambia-esta-clave';  pon una contraseña tuya entre las comillas.
+     Es la que usarás para entrar en el Panel de resultados. No la compartas con estudiantes.
+  5. Guarda (icono del disquete).
+
+PASO 2 · Publicar el registro
+  1. Arriba a la derecha: Implementar → Nueva implementación.
+  2. En el engranaje de «Seleccionar tipo», elige «Aplicación web».
+  3. Ejecutar como: «Yo».   Quién tiene acceso: «Cualquier usuario».
+  4. Pulsa Implementar y acepta los permisos (Google avisa de que la app no está verificada:
+     «Configuración avanzada» → «Ir a … (no seguro)». Es tu propio script, solo escribe en tu hoja).
+  5. Copia la «URL de la aplicación web» (termina en /exec).
+
+PASO 3 · Conectar la app
+  1. Abre config.js con cualquier editor de texto (Bloc de notas, TextEdit).
+  2. Pega la URL entre las comillas:   endpoint: 'https://script.google.com/macros/s/…/exec',
+  3. Rellena también:
+     - url: la dirección pública de la app (por ejemplo https://genderlens.netlify.app), para el código QR.
+     - contacto: un correo para dudas sobre los datos (aparece en la política de privacidad).
+     - responsable, proposito y conservacion: se muestran en el aviso de permiso y en la política de privacidad.
+     - areas y cursos: las opciones del perfil de la encuesta.
+  4. Guarda y vuelve a subir la carpeta a Netlify (o la plataforma que uses).
+
+PASO 4 · Ver los resultados
+  - En la app, abajo del todo: «Panel de resultados» (o añade #panel a la dirección).
+  - Escribe tu clave. Verás: estudiantes, sesiones, textos revisados, si corrigen los sesgos y de qué tipo,
+    la nota del texto al empezar y al terminar, si entienden cada tipo de sesgo, los retos,
+    la encuesta y el buzón.
+  - Los datos están en la hoja de Google: pestaña Resumen (indicadores ya calculados) y pestañas
+    Eventos, Encuesta y Sugerencias (datos en bruto). Para llevarlos a Excel, mira
+    COMO-VER-LAS-METRICAS-EN-EXCEL.txt.
+
+QUÉ SE RECOGE (y qué no)
+  - Solo si cada estudiante acepta el aviso «¿Nos ayudas a mejorar?»: qué secciones usa, cuántos sesgos
+    encuentra y corrige y de qué tipo, la nota del texto, resultados de los retos y si dice entender
+    cada tarjeta. Cada dispositivo tiene un código aleatorio: no hay nombres ni correos.
+  - Nunca se envían los textos que se revisan.
+  - La encuesta y el buzón se envían cuando la persona los rellena (son anónimos).
+  - Cada estudiante puede dejar de participar en la pestaña «Opina».
+  Si usas los datos en una investigación, revisa los requisitos de tu universidad
+  (consentimiento informado, comité de ética). Puedes adaptar el texto del aviso en config.js.
+
+SI CAMBIAS EL CÓDIGO DEL SCRIPT MÁS ADELANTE
+  Implementar → Gestionar implementaciones → editar (lápiz) → Versión: «Nueva versión» → Implementar.
+  Así la URL no cambia.
+
+PROBLEMAS FRECUENTES
+  - «No se pudo conectar» en el panel: revisa que la URL de config.js termine en /exec y que el acceso
+    sea «Cualquier usuario».
+  - No llegan datos: los estudiantes tienen que pulsar «Sí, participo»; los datos se envían cada pocos
+    segundos o al cerrar la app.

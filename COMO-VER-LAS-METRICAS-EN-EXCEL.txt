@@ -1,0 +1,76 @@
+GenderLens · Cómo ver las métricas en Excel
+============================================
+
+Antes: haz una sola vez los pasos de LEEME-METRICAS.txt (crear la hoja de Google y conectar la app).
+Después, tienes dos formas de llevar los datos a Excel.
+
+
+FORMA 1 · Desde la app (un clic)
+--------------------------------
+  1. Abre GenderLens y baja hasta el final de la página: pulsa «Panel de resultados».
+  2. Escribe tu clave y pulsa «Ver resultados».
+     (Esto también actualiza la pestaña «Resumen» de tu hoja con los datos del momento.)
+  3. Pulsa el botón verde «Descargar en Excel».
+     Se descarga un archivo .xlsx. Tienes que tener abierta tu cuenta de Google en ese navegador.
+  4. Ábrelo con Excel. Si Excel muestra «Vista protegida», pulsa «Habilitar edición».
+
+
+FORMA 2 · Desde Google Sheets
+-----------------------------
+  1. Abre tu hoja de Google (en drive.google.com o con el botón «Abrir la hoja de Google» del panel).
+  2. Para poner al día el resumen: menú «GenderLens» → «Actualizar resumen».
+     (La primera vez Google pide permiso: acéptalo, es tu propio script.)
+     Si no ves el menú «GenderLens», recarga la página de la hoja.
+  3. Menú Archivo → Descargar → Microsoft Excel (.xlsx).
+  4. Ábrelo con Excel.
+
+
+QUÉ HAY EN EL ARCHIVO DE EXCEL
+------------------------------
+  Pestaña «Resumen» (la más útil): todos los indicadores ya calculados, por bloques:
+    · USO: estudiantes, sesiones, textos revisados, sesgos corregidos, nota del texto al empezar y al terminar.
+    · ¿ELIGEN CORREGIR LOS SESGOS?: cuántos aplican correcciones y de qué tipo de sesgo.
+    · ¿ENTIENDEN LOS SESGOS?: % que dice entender cada tipo y % que lo detecta en los retos.
+    · ENCUESTA: medias de satisfacción, facilidad, comprensión, antes/después, recomendación (NPS)…
+    · BUZÓN y ESTUDIANTES POR DÍA.
+  Pestaña «Eventos»: una fila por cada acción (datos en bruto).
+  Pestaña «Encuesta»: una fila por cada encuesta respondida.
+  Pestaña «Sugerencias»: los mensajes del buzón.
+
+  Columnas de «Eventos»:
+    fecha · participante (código anónimo) · sesion · evento · categoria · valor · detalle
+  Valores de «evento»:
+    inicio        abrió la app (categoria: movil u ordenador)
+    analisis      revisó un texto (valor: nota sobre 100; detalle: nº de sesgos)
+    aplicar       aceptó una corrección (categoria: tipo de sesgo)
+    aplicar_todo  aplicó todas las correcciones (valor: cuántas)
+    ignorar       ignoró un sesgo (categoria: tipo de sesgo)
+    lupa          usó el modo lupa (valor: % de sesgos encontrados)
+    tarjeta       abrió una tarjeta de Aprende (categoria: tipo de sesgo)
+    entiendo      respondió «¿Lo pillas?» (valor: 1 = sí, 0 = no del todo)
+    reto          terminó un reto (categoria: hunt, quiz o fix; valor: puntos)
+    reto_cat      detectó o no un sesgo en un reto (valor: 1 = sí, 0 = no)
+    ia            pidió ayuda a una IA (categoria: proveedor)
+  Tipos de sesgo (categoria): generico = masculino genérico, andro = androcentrismo,
+    estereo = estereotipos, asim = trato asimétrico, prof = profesiones y cargos,
+    empleo = ofertas de empleo, saludo = saludos y fórmulas, acc = accesibilidad.
+
+
+ANÁLISIS PROPIOS EN EXCEL (tablas dinámicas)
+--------------------------------------------
+  1. Ve a la pestaña «Eventos», haz clic en cualquier celda con datos.
+  2. Insertar → Tabla dinámica → Aceptar.
+  Ejemplos:
+    · ¿Qué tipos de sesgo corrigen más?  Filtros: evento = aplicar · Filas: categoria · Valores: Cuenta de participante.
+    · ¿Cuánto entienden cada tipo?      Filtros: evento = entiendo · Filas: categoria · Valores: Promedio de valor
+                                         (0,8 = el 80 % dice que lo entiende).
+    · Uso por semana:                    Filas: fecha (clic derecho → Agrupar → Días, 7) · Valores: Cuenta de sesion.
+    · Estudiantes distintos:             al crear la tabla marca «Agregar estos datos al modelo de datos»;
+                                         luego en Valores elige «Configuración de campo» → «Recuento distinto» de participante.
+
+
+CONSEJOS
+--------
+  - El archivo de Excel es una foto del momento: vuelve a descargarlo para tener datos nuevos.
+  - Para datos siempre al día sin descargar nada, usa el Panel de resultados o la propia hoja de Google.
+  - No publiques la hoja en la web: el buzón puede contener opiniones que solo debe ver tu equipo.

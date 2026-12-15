@@ -1,0 +1,32 @@
+GenderLens: detector de sesgos de género para estudiantes universitarios
+=========================================================================
+
+Métricas, encuesta y buzón: para recoger cuántos estudiantes la usan, si entienden los sesgos,
+la encuesta de satisfacción y las sugerencias, sigue primero LEEME-METRICAS.txt (10 minutos,
+con una hoja de Google tuya). Sin ese paso la app funciona igual pero no envía datos.
+
+Cómo publicarla (gratis, en 1 minuto):
+
+1) Netlify Drop (lo más fácil)
+   - Entra en https://app.netlify.com/drop
+   - Arrastra ESTA CARPETA entera (la que contiene index.html) a la página.
+   - Te da una dirección https://… que puedes compartir. Crea una cuenta gratis para que no caduque.
+
+2) Vercel: https://vercel.com/new → "Deploy" → sube la carpeta.
+3) Cloudflare Pages: Workers & Pages → Create → Pages → "Upload assets" → sube la carpeta.
+4) GitHub Pages: crea un repositorio, sube estos archivos y activa Settings → Pages.
+
+Repartirla: en la pestaña «Instalar» de la app tienes la guía de instalación para estudiantes,
+el código QR de tu dirección y un cartel para imprimir. La política de privacidad está en
+privacidad.html (es el enlace que piden Google Play y App Store).
+
+Instalarla como app: abre la dirección https en el móvil o en Chrome/Edge y pulsa
+"Instalar app" (Android/ordenador) o Compartir → "Añadir a pantalla de inicio" (iPhone).
+
+Funciona sin conexión. Si abres index.html directamente con doble clic también funciona,
+pero para instalarla como app tiene que estar publicada en una dirección https.
+
+Uso con IA: en la pestaña "Tu IA" eliges ChatGPT, Gemini, Claude, Mistral, OpenRouter,
+Groq, DeepSeek, Ollama/LM Studio o cualquier servicio compatible. Sin clave, el modo
+"copiar y pegar" funciona con cualquier chat de IA. Las claves se guardan solo en el
+navegador de cada persona.
