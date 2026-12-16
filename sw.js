@@ -1,5 +1,5 @@
 // GenderLens: funciona sin conexión. Sube VERSION al publicar cambios.
-const VERSION = 'gl-v6';
+const VERSION = 'gl-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './config.js', './privacidad.html', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
