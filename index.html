@@ -312,12 +312,101 @@ footer{font-size:14px;color:var(--muted);padding:10px 0 34px}
 }
 @media(max-width:600px){.top{position:static}html{scroll-padding-top:0}.brand span{font-size:22px}nav a{padding:0 10px}.big span{font-size:64px}.ed textarea{height:380px}.edwrap{grid-template-columns:minmax(0,1fr) 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hlt{background-size:100% 72%}}
+/* ---------- portada ---------- */
+:root[data-accent=menta]{--y:#6ff0a0;--p:#ffb86b;--b:#c9b6ff}
+:root[data-accent=lila]{--y:#d4c2ff;--p:#ff8fa3;--b:#7ee8d6}
+:root[data-accent=coral]{--y:#ffb38a;--p:#7dd3ff;--b:#ffe94d}
+.kick{display:inline-block;font-family:var(--head);font-weight:900;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:6px;margin:0 0 10px}
+.lsec{padding:56px 0 0}
+.lsec h2{font-size:clamp(30px,4.6vw,50px);font-weight:900;letter-spacing:-.02em;max-width:22ch}
+.lsec>.sub,.lsec .sub.lead2{font-size:17px;max-width:60ch;margin-top:10px}
+.lhero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;padding:40px 0 8px}
+.lhero h1{font-size:clamp(40px,6.2vw,72px);font-weight:900;letter-spacing:-.03em}
+.lhero .lead{font-size:19px;max-width:52ch;margin:16px 0 0}
+.lcta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.btn.xl{min-height:56px;padding:0 24px;font-size:18px;box-shadow:5px 5px 0 var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--paper)}
+.demo{margin:0;padding:0;overflow:hidden;transform:rotate(-1deg)}
+.demobar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 16px;border-bottom:2px solid var(--ink);background:var(--y);color:var(--ink0);font-family:var(--head);font-weight:800;font-size:14px}
+.demobar i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink0);margin-right:4px;vertical-align:-1px}
+.dtext{font-size:clamp(19px,2.2vw,24px);line-height:1.6;margin:0;padding:20px 18px 6px;min-height:9.6em}
+.dw{border-radius:4px;padding:0 2px;transition:background-color .35s,box-shadow .35s}
+.dw.on{background:var(--m3);box-shadow:0 0 0 2px var(--ink)}
+.dw.ok{background:var(--g);color:var(--ink0)}
+.dw .old{text-decoration:line-through;opacity:.55;margin-right:4px}
+.dfoot{padding:6px 18px 16px}
+.dfoot .meter{margin:6px 0}
+.dfoot .meter i{display:block;height:100%;width:42%;background:var(--p);transition:width .6s,background-color .6s}
+.dfoot .meter i.full{background:var(--g)}
+.dnote{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dnote .hand{font-size:22px}
+.dscore{font-family:var(--head);font-weight:900;font-size:22px;white-space:nowrap}
+.marqw{overflow:hidden;padding:14px 0;margin:34px 0 0}
+.marq{border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;transform:rotate(-1.2deg);margin:0 -20px}
+.marq div{display:flex;width:max-content;animation:marq 28s linear infinite}
+.marq span{font-family:var(--head);font-weight:900;font-size:clamp(20px,2.6vw,30px);letter-spacing:.04em;padding:12px 18px;white-space:nowrap}
+.marq span:nth-child(even){color:var(--y)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.prob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.prob .card h3{font-size:22px;margin:10px 0 6px}
+.prob .card p{margin:0;color:var(--muted)}
+.xx{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--p);color:var(--ink0);font-weight:900;font-size:20px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:stretch;margin-top:24px}
+.ba .card{display:flex;flex-direction:column;gap:10px}
+.ba .lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--head);font-weight:900;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.ba p.t{margin:0;font-size:19px;line-height:1.65}
+.ba mark{background:var(--m3);color:inherit;border-radius:4px;padding:0 2px}
+.ba ins{text-decoration:none;background:var(--g);color:var(--ink0);border-radius:4px;padding:0 2px}
+.ba .arr{align-self:center;font-family:var(--head);font-weight:900;font-size:40px}
+.ba .after{background:var(--t1)}
+.lsteps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+.lsteps ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lsteps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);transition:transform .2s,box-shadow .2s,background-color .2s}
+.lsteps li b{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:2px solid var(--ink);background:var(--y);color:var(--ink0);font-family:var(--head);font-weight:900;font-size:20px}
+.lsteps li strong{display:block;font-family:var(--head);font-size:18px}
+.lsteps li span{color:var(--muted);font-size:15px}
+.lsteps li.cur{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ink);background:var(--t2)}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:440px}
+.chat .chhd{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:800;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:4px}
+.bub{max-width:88%;padding:10px 14px;border:2px solid var(--ink);border-radius:16px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;font-size:16px}
+.bub.in{opacity:1;transform:none}
+.bub.me{align-self:flex-end;background:var(--y);color:var(--ink0);border-bottom-right-radius:4px}
+.bub.gl{align-self:flex-start;background:var(--paper);border-bottom-left-radius:4px}
+.bub .fl{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:2px 8px;background:var(--bg)}
+.bub.me .fl{background:#fff;color:var(--ink0);border-color:var(--ink0)}
+.bub mark{background:var(--m3);color:inherit;border-radius:3px;padding:0 2px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.fit ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.fit li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-size:17px}
+.fit li::before{content:"✓";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:var(--g);color:var(--ink0);font-weight:900;font-size:14px}
+.fit .no li::before{content:"✕";background:var(--p)}
+.fit h3{font-size:24px}
+.sw{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.sw button{display:grid;gap:8px;justify-items:center;padding:12px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-family:var(--head);font-weight:800;min-width:110px}
+.sw button[aria-pressed=true]{box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px);background:var(--t2)}
+.sw .dots{display:flex}
+.sw .dots i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);margin-left:-6px}
+.sw .dots i:first-child{margin-left:0}
+.faq{display:grid;gap:12px;margin-top:24px;max-width:860px}
+.faq details{border:2px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 18px;font-family:var(--head);font-weight:800;font-size:18px;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 18px 16px}
+.lend{margin:64px 0 24px;text-align:center;padding:40px 20px;background:var(--y);color:var(--ink0)}
+.lend h2{font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:-.02em;margin:0 auto 18px;max-width:none}
+.lend .btn{background:var(--ink0);color:#fff;border-color:var(--ink0);box-shadow:5px 5px 0 rgba(0,0,0,.25)}
+@media(max-width:900px){.lhero,.lsteps{grid-template-columns:minmax(0,1fr)}.demo{transform:none}.chat{min-height:0}}
+@media(max-width:760px){.prob,.fit{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr)}.ba .arr{transform:rotate(90deg);justify-self:center;font-size:32px}.lsec{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none;flex-wrap:wrap;width:auto}.bub{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap topin">
-    <a class="brand" href="#revisar" aria-label="GenderLens, inicio">
+    <a class="brand" href="#inicio" aria-label="GenderLens, inicio">
       <svg width="38" height="38" viewBox="0 0 54 54" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="#ffe94d" stroke="currentColor" stroke-width="4.5"/><path d="M13 22h18" stroke="#ff7ab6" stroke-width="6" stroke-linecap="round"/><path d="M34 34l14 14" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
       <span>Gender<b>Lens</b></span>
     </a>
@@ -332,6 +421,128 @@ footer{font-size:14px;color:var(--muted);padding:10px 0 34px}
     <button class="btn hide" id="install">Instalar app</button>
   </div>
 </header>
+
+<!-- ================= INICIO (portada) ================= -->
+<main id="v-inicio" class="view hide">
+  <div class="wrap">
+    <section class="lhero">
+      <div>
+        <p class="hand" style="color:#d6246e">gratis · anónima · sin registrarte</p>
+        <h1>Tu texto tiene <span class="hlt p">sesgos de género</span>. Aunque no los veas.</h1>
+        <p class="lead">GenderLens los subraya, te explica por qué lo son y te propone cómo cambiarlos. Para tu TFG, tus emails, tu CV o tu póster.</p>
+        <div class="lcta"><a class="btn xl" href="#revisar">Revisar mi texto →</a><a class="btn lite xl" href="#retos">Jugar a los retos</a></div>
+        <ul class="tags" aria-label="Funciona con"><li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Copilot</li><li>o ninguna IA</li></ul>
+      </div>
+      <figure class="card demo" aria-label="Demostración: GenderLens encuentra y corrige tres sesgos en una frase">
+        <div class="demobar"><span><i></i><i></i><i></i> mi-tfg.docx</span><span>GenderLens</span></div>
+        <p class="dtext" id="dText" aria-hidden="true"></p>
+        <div class="dfoot">
+          <div class="dnote"><span class="hand" id="dCap">Leyendo tu texto…</span><span class="dscore"><span id="dNum">42</span>/100</span></div>
+          <div class="meter" aria-hidden="true"><i id="dBar"></i></div>
+        </div>
+      </figure>
+    </section>
+  </div>
+
+  <div class="marqw" aria-hidden="true"><div class="marq"><div>
+    <span>SESGOS ✦</span><span>LENGUAJE INCLUSIVO ✦</span><span>ESTEREOTIPOS ✦</span><span>RETOS ✦</span><span>CUALQUIER IA ✦</span><span>TFG · EMAILS · CV ✦</span>
+    <span>SESGOS ✦</span><span>LENGUAJE INCLUSIVO ✦</span><span>ESTEREOTIPOS ✦</span><span>RETOS ✦</span><span>CUALQUIER IA ✦</span><span>TFG · EMAILS · CV ✦</span>
+  </div></div></div>
+
+  <div class="wrap">
+    <section class="lsec" aria-labelledby="lpT">
+      <p class="kick">El problema</p>
+      <h2 id="lpT">Escribir es fácil. Escribir sin sesgos, no tanto.</h2>
+      <div class="prob">
+        <div class="card"><span class="xx" aria-hidden="true">✕</span><h3>Revisarlo a mano</h3><p>Lees tu trabajo tres veces y el masculino genérico se te sigue escapando.</p></div>
+        <div class="card"><span class="xx" aria-hidden="true">✕</span><h3>Los correctores de siempre</h3><p>Arreglan tildes y comas, pero no te avisan de que «los médicos y las enfermeras» es un estereotipo.</p></div>
+        <div class="card"><span class="xx" aria-hidden="true">✕</span><h3>Pedírselo a la IA sin más</h3><p>Te lo reescribe entero, cambia tu estilo y no aprendes qué estaba mal.</p></div>
+      </div>
+    </section>
+
+    <section class="lsec" aria-labelledby="lbT">
+      <p class="kick">Mismo texto</p>
+      <h2 id="lbT">La diferencia es saber dónde mirar.</h2>
+      <p class="sub lead2">Un email tal como se suele escribir y el mismo email después de pasar por GenderLens.</p>
+      <div class="ba">
+        <div class="card"><div class="lab">Tu texto tal cual <span class="pill" style="background:var(--p)">3 sesgos</span></div>
+          <p class="t"><mark>Estimados profesores</mark>: <mark>los alumnos</mark> de tercero queremos proponer un taller. Buscamos <mark>un coordinador</mark> con experiencia.</p></div>
+        <div class="arr" aria-hidden="true">→</div>
+        <div class="card after"><div class="lab">Con GenderLens <span class="pill" style="background:var(--g)">0 sesgos</span></div>
+          <p class="t"><ins>Estimado profesorado</ins>: <ins>el estudiantado</ins> de tercero quiere proponer un taller. Buscamos <ins>a una persona coordinadora</ins> con experiencia.</p></div>
+      </div>
+    </section>
+
+    <section class="lsec" aria-labelledby="lsT">
+      <p class="kick">Así de fácil</p>
+      <h2 id="lsT">Cinco pasos. Sin cuentas ni registros.</h2>
+      <div class="lsteps">
+        <ol id="lSteps">
+          <li><b>1</b><div><strong>Pegas tu texto</strong><span>O cargas tu documento (.docx, .txt…).</span></div></li>
+          <li><b>2</b><div><strong>Ves los sesgos subrayados</strong><span>Como en unos buenos apuntes, por colores.</span></div></li>
+          <li><b>3</b><div><strong>Entiendes por qué</strong><span>Cada sesgo trae su explicación corta.</span></div></li>
+          <li><b>4</b><div><strong>Eliges cada cambio</strong><span>Tú decides: aplicar, cambiar o ignorar.</span></div></li>
+          <li><b>5</b><div><strong>Te llevas tu texto</strong><span>Cópialo, o pide a tu IA que lo pula entero.</span></div></li>
+        </ol>
+        <div class="card chat" id="lChat" aria-label="Ejemplo de conversación con GenderLens">
+          <div class="chhd"><svg width="26" height="26" viewBox="0 0 54 54" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="#ffe94d" stroke="currentColor" stroke-width="4.5"/><path d="M13 22h18" stroke="#ff7ab6" stroke-width="6" stroke-linecap="round"/><path d="M34 34l14 14" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>GenderLens</div>
+          <div class="bub me" data-s="0">«Los alumnos deberán entregar el trabajo al profesor.»<br><span class="fl">📄 mi-tfg.docx</span></div>
+          <div class="bub gl" data-s="1">He encontrado <b>2 sesgos</b>: <mark>Los alumnos</mark> y <mark>al profesor</mark>. Tu nota: 54/100.</div>
+          <div class="bub gl" data-s="2">«Los alumnos» es masculino genérico: deja fuera a las alumnas. ¿Lo cambio por <b>«El alumnado»</b>?</div>
+          <div class="bub me" data-s="3">Sí, y el otro también ✓</div>
+          <div class="bub gl" data-s="4">Listo: «El alumnado deberá entregar el trabajo al profesorado.» Nota: <b>100/100</b>. ¿Se lo paso a tu IA?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lsec" aria-labelledby="lfT">
+      <p class="kick">¿Es para ti?</p>
+      <h2 id="lfT">Hecha para quien escribe en la universidad.</h2>
+      <div class="fit">
+        <div class="card"><h3>Es para ti si…</h3><ul>
+          <li>Escribes trabajos, un TFG o una tesis.</li>
+          <li>Mandas emails a profes o a la universidad.</li>
+          <li>Preparas tu CV, una oferta de prácticas o un póster.</li>
+          <li>Quieres aprender a verlo tú, no solo que te lo corrijan.</li></ul></div>
+        <div class="card no"><h3>No es para ti si…</h3><ul>
+          <li>Buscas que te escriba el trabajo entero.</li>
+          <li>Solo quieres un corrector de ortografía.</li>
+          <li>Esperas que acierte siempre sin mirar el contexto: son sugerencias, la última palabra es tuya.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="lsec" aria-labelledby="lcT">
+      <p class="kick">Hazla tuya</p>
+      <h2 id="lcT">Elige tus colores.</h2>
+      <p class="sub lead2">Toca una combinación y mira cómo cambia toda la app. Se guarda en este dispositivo.</p>
+      <div class="sw" id="lSw">
+        <button data-a="" aria-pressed="false"><span class="dots"><i style="background:#ffe94d"></i><i style="background:#ff7ab6"></i><i style="background:#7dd3ff"></i></span>Apuntes</button>
+        <button data-a="menta" aria-pressed="false"><span class="dots"><i style="background:#6ff0a0"></i><i style="background:#ffb86b"></i><i style="background:#c9b6ff"></i></span>Menta</button>
+        <button data-a="lila" aria-pressed="false"><span class="dots"><i style="background:#d4c2ff"></i><i style="background:#ff8fa3"></i><i style="background:#7ee8d6"></i></span>Lila</button>
+        <button data-a="coral" aria-pressed="false"><span class="dots"><i style="background:#ffb38a"></i><i style="background:#7dd3ff"></i><i style="background:#ffe94d"></i></span>Coral</button>
+      </div>
+    </section>
+
+    <section class="lsec" aria-labelledby="lqT">
+      <p class="kick">Preguntas</p>
+      <h2 id="lqT">Lo que suelen preguntar.</h2>
+      <div class="faq">
+        <details><summary>¿Es gratis?</summary><p>Sí. No hay que pagar, registrarse ni ver anuncios.</p></details>
+        <details><summary>¿Mi texto se envía a algún sitio?</summary><p>No. GenderLens lo analiza en tu propio dispositivo. Solo si pides que una IA lo reescriba, se envía a la IA que tú elijas.</p></details>
+        <details><summary>¿Necesito una IA?</summary><p>No. Detectar y corregir los sesgos funciona sin IA. La IA es un extra para reescribir el texto entero si lo quieres.</p></details>
+        <details><summary>¿Qué IA puedo usar?</summary><p>La que ya uses: Claude, ChatGPT, Gemini, Copilot, Mistral, DeepSeek o una IA local. Se configura en la pestaña <a href="#ia">Tu IA</a>.</p></details>
+        <details><summary>¿Funciona en el móvil?</summary><p>Sí, y puedes instalarla como una app más. Mira cómo en <a href="#instalar">Instalar</a>.</p></details>
+        <details><summary>¿Qué es un sesgo de género en un texto?</summary><p>Una forma de escribir que deja fuera, esconde o encasilla a personas por su género: el masculino genérico («los alumnos»), los estereotipos («las enfermeras y los médicos») o el trato desigual. En <a href="#aprende">Aprende</a> tienes cada tipo con ejemplos.</p></details>
+        <details><summary>¿Recogéis datos?</summary><p>Solo si aceptas el aviso, y de forma anónima: qué secciones usas y cuántos sesgos corriges, nunca tus textos. Más detalles en la <a href="privacidad.html">política de privacidad</a>.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="lend" aria-labelledby="leT">
+    <h2 id="leT">Tu próximo trabajo, sin sesgos.</h2>
+    <a class="btn xl" href="#revisar">Revisar mi texto →</a>
+  </section>
+</main>
 
 <!-- ================= REVISAR ================= -->
 <main id="v-revisar" class="view">
@@ -681,7 +892,7 @@ footer{font-size:14px;color:var(--muted);padding:10px 0 34px}
   </div>
 </main>
 
-<footer class="wrap">GenderLens · Las sugerencias son orientativas: revisa siempre el contexto. Tu texto y tus claves se quedan en este dispositivo. · <a href="#instalar">Instalar en el móvil</a> · <a href="#opina">Encuesta y buzón</a> · <a href="privacidad.html">Privacidad</a> · <a href="#panel">Panel de resultados</a></footer>
+<footer class="wrap"><a href="#inicio">Qué es GenderLens</a> · Las sugerencias son orientativas: revisa siempre el contexto. Tu texto y tus claves se quedan en este dispositivo. · <a href="#instalar">Instalar en el móvil</a> · <a href="#opina">Encuesta y buzón</a> · <a href="privacidad.html">Privacidad</a> · <a href="#panel">Panel de resultados</a></footer>
 
 <dialog id="aiDlg" aria-labelledby="aiDlgT">
   <h2 id="aiDlgT">Usa tu chat de IA</h2>
@@ -1993,16 +2204,59 @@ const QR=(()=>{
   $('instNow').addEventListener('click',()=>$('install').click());
 }
 
+/* ---------- portada ---------- */
+(function(){
+  const root=document.documentElement;
+  function accent(a){if(a)root.dataset.accent=a;else delete root.dataset.accent;
+    document.querySelectorAll('#lSw button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.a||'')===(a||''))));
+    const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(root).getPropertyValue('--y').trim()||'#ffe94d';}
+  accent(store.get('gl_accent')||'');
+  document.querySelectorAll('#lSw button').forEach(b=>b.addEventListener('click',()=>{store.set('gl_accent',b.dataset.a||null);accent(b.dataset.a)}));
+
+  // demo: una frase que se corrige sola
+  const parts=['',{a:'Los alumnos',b:'El alumnado'},' deberán entregar el trabajo ',{a:'al profesor',b:'al profesorado'},'. Se busca ',{a:'un becario',b:'una persona en prácticas'},' con iniciativa.'];
+  const T=$('dText'),N=$('dNum'),B=$('dBar'),C=$('dCap');
+  function draw(st){ // st: array de estados por sesgo: 0 normal,1 marcado,2 corregido
+    let k=0;T.innerHTML=parts.map(p=>{if(typeof p==='string')return esc(p);const s=st[k++];
+      return s===2?`<span class="dw ok"><span class="old">${esc(p.a)}</span>${esc(p.b)}</span>`:`<span class="dw${s?' on':''}">${esc(p.a)}</span>`}).join('');}
+  function score(n,cap){N.textContent=n;B.style.width=n+'%';B.classList.toggle('full',n>=100);C.textContent=cap}
+  const seq=[[[0,0,0],42,'Leyendo tu texto…'],[[1,0,0],42,'Masculino genérico'],[[1,1,0],42,'Otro más…'],[[1,1,1],42,'3 sesgos encontrados'],
+    [[2,1,1],62,'«El alumnado» ✓'],[[2,2,1],81,'«al profesorado» ✓'],[[2,2,2],100,'¡Texto sin sesgos!']];
+  let i=0,tm=null;
+  function tick(){const [st,n,c]=seq[i];draw(st);score(n,c);i=(i+1)%seq.length;tm=setTimeout(tick,i===0?3200:1300)}
+  function stopDemo(){clearTimeout(tm);tm=null}
+  function startDemo(){if(tm||reduced)return;i=0;tick()}
+  if(reduced){draw([2,2,2]);score(100,'¡Texto sin sesgos!')}
+
+  // conversación que aparece paso a paso
+  const bubs=[...document.querySelectorAll('#lChat .bub')],steps=[...document.querySelectorAll('#lSteps li')];
+  const map=[0,1,2,3,4];let played=false;
+  function playChat(){if(played)return;played=true;
+    if(reduced){bubs.forEach(b=>b.classList.add('in'));return}
+    bubs.forEach((b,k)=>setTimeout(()=>{b.classList.add('in');steps.forEach((s,j)=>s.classList.toggle('cur',j===map[k]))},400+k*1100));}
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){playChat();io.disconnect()}}),{threshold:.35});io.observe($('lChat'))}else playChat();
+
+  window.glLanding={start:startDemo,stop:stopDemo};
+})();
+
 /* ---------- navegación ---------- */
-const VIEWS=['revisar','aprende','retos','ia','opina','instalar','panel'];
+const VIEWS=['inicio','revisar','aprende','retos','ia','opina','instalar','panel'];
+let consentT=null;
+function curView(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:(!h&&matchMedia('(display-mode: standalone)').matches?'revisar':'inicio')}
+function askConsent(){ // no tapa la portada ni el panel: aparece al entrar a usar la app
+  if(!CFG.endpoint||M.consent||consentT||!$('consent').classList.contains('hide'))return;
+  if(['inicio','panel'].includes(curView()))return;
+  consentT=setTimeout(()=>{consentT=null;if(!M.consent&&!['inicio','panel'].includes(curView()))$('consent').classList.remove('hide')},1500);
+}
 function route(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'revisar';
+  const v=curView();
+  if(v==='inicio')glLanding.start();else glLanding.stop();
   VIEWS.forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
   document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='ia') renderProvs(); if(v==='retos') renderBest(); if(v==='opina'){svRender();renderPart()}
   if(v==='panel'){$('consent').classList.add('hide');const k=sessionStorage.getItem('gl_pk');if(k&&CFG.endpoint&&!$('pnOut').innerHTML)pnLoad(k)}
   $('provNow2').textContent=$('provNow').textContent;
-  hidePop(); window.scrollTo(0,0);
+  hidePop(); window.scrollTo(0,0); askConsent();
 }
 addEventListener('hashchange',route);
 
@@ -2024,7 +2278,7 @@ $('docType').value=state.doc;$('style').value=state.style;
 const draft=store.get('gl_draft');
 if(!draft){txt.value=EX.trabajo[1];state.doc='trabajo';$('docType').value='trabajo'}else txt.value=draft;
 renderProvs(); route(); run(); renderPart();
-if(CFG.endpoint){ if(!M.consent&&location.hash!=='#panel') setTimeout(()=>{if(location.hash!=='#panel')$('consent').classList.remove('hide')},1500); if(tracking()) trackStart(); flush(); }
+if(CFG.endpoint){ askConsent(); if(tracking()) trackStart(); flush(); }
 }
 </script>
 </body>
